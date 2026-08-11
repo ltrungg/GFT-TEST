@@ -26,7 +26,8 @@ npm run test
 npm run build
 ```
 
-Database commands will be enabled after the environment values are verified:
+Database commands require verified environment values and are available for
+the current PostgreSQL-backed scaffold:
 
 ```text
 npm run db:generate

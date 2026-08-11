@@ -7,7 +7,7 @@ entry before relying on it when files may have moved or been regenerated.
 
 | Item | Location | Type | Status | Notes |
 | --- | --- | --- | --- | --- |
-| Workspace/Git root | `.` | Canonical | Verified | Git initialized on branch `main`; `origin` is configured and the initial release is staged for publication. |
+| Workspace/Git root | `.` | Canonical | Verified | Git initialized on branch `main`; initial release commit `94ac70c` is published and the worktree is clean. |
 | Human introduction | `README.md` | Canonical | Verified | FitLance product overview and local setup. |
 | License | `LICENSE` | Canonical | Verified | MIT License for FitLance. |
 | Agent entry point | `AGENTS.md` | Canonical | Verified | Mandatory workflow for compatible agents. |
@@ -33,8 +33,8 @@ entry before relying on it when files may have moved or been regenerated.
 ## External Locations
 
 - GitHub remote: `https://github.com/ltrungg/GFT-TEST.git`.
-  Status: Verified and configured as `origin`; the remote was empty before the
-  initial push and the local release is staged for publication.
+  Status: Verified and configured as `origin`; `origin/main` points to
+  `94ac70c` after the initial push.
 - Candidate sample CV: `C:\Users\ADMIN\Desktop\cv\GFT\Le_Trung_CV_Nhan_Vien_AI_Ung_Dung_GFT.pdf`.
   Status: Verified external input; copy or reference only with user authorization.
 

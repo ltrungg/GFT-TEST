@@ -10,12 +10,12 @@ current or pending work here; move completed work to `AI_SESSION.md`.
 - The initial application scaffold is now present: Next.js/TypeScript web
   shell, eight route samples, domain contracts, matcher boundary, Prisma
   schema, fixtures, and documentation.
-- Git is initialized on branch `main`; `origin` is configured and the initial
-  release is staged locally for commit and push.
+- Git is initialized on branch `main`; initial release commit `94ac70c` is
+  published and `main` tracks `origin/main`.
 - The ignored `.env` is populated locally. The Prisma schema has been pushed to
   the connected database and synthetic job/freelancer data has been seeded.
 - Remote `origin` is configured as `https://github.com/ltrungg/GFT-TEST.git`;
-  it was verified empty before the initial push.
+  `origin/main` now contains the initial FitLance release.
 - The test window ends at `2026-08-15T23:59:00+07:00`; keep the scope small
   enough to demonstrate one complete, reliable path.
 

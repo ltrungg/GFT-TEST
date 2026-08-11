@@ -4,6 +4,57 @@ This file records completed work and durable session context in reverse
 chronological order. It is not a substitute for Git history; focus on intent,
 decisions, verification, failures, and handoff value.
 
+## 2026-08-11T21:03:33+07:00 - Commit and Publish FitLance Initial Release
+
+### Goal
+
+Finish the authorized FitLance initialization by validating the design-driven
+implementation, protecting local credentials, publishing the initial Git
+history, and leaving an accurate next-session handoff.
+
+### Work Completed
+
+- Re-read `AGENTS.md` and all seven documents in `docs/ai/`, then reconciled
+  stale Git, database, and implementation statements before release.
+- Staged the complete implementation and confirmed that `.env` and `info.txt`
+  were not tracked.
+- Published the initial FitLance release to
+  `https://github.com/ltrungg/GFT-TEST.git` on `main`.
+- Recorded the current database and remote state without copying any secret
+  values into project documentation.
+
+### Verification
+
+- `git diff --cached --check`: passed before commit.
+- `npm run typecheck`: passed.
+- `npm run test`: passed; 1 file and 2 tests.
+- `npm run build`: passed; all eight UI routes plus `/api/health` generated.
+- `npx prisma validate --schema .\\prisma\\schema.prisma`: passed.
+- `npx prisma db pull --print --schema .\\prisma\\schema.prisma`: returned
+  `Job`, `FreelancerProfile`, `Match`, and `Roadmap`.
+- `git commit -m \"feat: initialize FitLance UI and database schema\"` created
+  commit `94ac70cc7dec18af303a32c57a04721a53b6446c`.
+- `git push -u origin main`: passed; `origin/main` points to the same commit.
+- `git status --short --branch`: clean; `main` tracks `origin/main`.
+- Local HTTP smoke testing remains skipped because the PowerShell policy
+  rejects the temporary background-process commands needed by this agent.
+
+### Risks and Remaining Work
+
+- Credentials copied from `info.txt` remain exposed and must be rotated before
+  production use.
+- AI adapters, PDF extraction, application API operations, persisted match
+  writes, and provider-backed flows remain unimplemented; create pages still
+  demonstrate mock analysis states.
+- No process, terminal, tab, or external analysis session must be kept open by
+  this release step.
+
+### Exact Next Action
+
+Rotate the database and Gemini credentials, then implement the server-side
+validated Job/CV adapters and connect the existing UI to persisted matching
+operations.
+
 ## 2026-08-11T20:55:24+07:00 - Implement Design Routes, Push DB Schema, and Prepare Release
 
 ### Goal
