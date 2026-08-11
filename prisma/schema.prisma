@@ -8,37 +8,109 @@ datasource db {
   directUrl = env("DIRECT_URL")
 }
 
+enum UserRole {
+  ADMIN
+  CUSTOMER
+  FREELANCER
+}
+
+enum JobStatus {
+  DRAFT
+  ACTIVE
+  ARCHIVED
+}
+
+model User {
+  id                String             @id @default(cuid())
+  email             String             @unique
+  name              String
+  passwordHash      String
+  role              UserRole           @default(FREELANCER)
+  isActive          Boolean            @default(true)
+  sessions          Session[]
+  postedJobs        Job[]              @relation("PostedJobs")
+  freelancerProfile FreelancerProfile? @relation("FreelancerAccount")
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+
+  @@index([role])
+}
+
+model Session {
+  id         String   @id @default(cuid())
+  tokenHash  String   @unique
+  userId     String
+  expiresAt  DateTime
+  lastSeenAt DateTime @default(now())
+  createdAt  DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model SkillCatalog {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  name      String
+  category  String
+  aliases   String[]
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([category])
+}
+
 model Job {
-  id              String   @id @default(cuid())
-  title           String
-  rawDescription  String
-  normalizedData  Json?
-  matches         Match[]
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
+  id             String    @id @default(cuid())
+  ownerId        String?
+  title          String
+  rawDescription String
+  category       String?
+  location       String?
+  workMode       String?
+  budgetMin      Int?
+  budgetMax      Int?
+  status         JobStatus @default(ACTIVE)
+  normalizedData Json?
+  owner          User?     @relation("PostedJobs", fields: [ownerId], references: [id], onDelete: SetNull)
+  matches        Match[]
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([ownerId, createdAt])
+  @@index([status, createdAt])
 }
 
 model FreelancerProfile {
-  id             String   @id @default(cuid())
-  displayName    String
-  sourceFileName String?
-  rawText        String?
-  normalizedData Json?
-  matches        Match[]
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
+  id                String   @id @default(cuid())
+  userId            String?  @unique
+  displayName       String
+  professionalTitle String?
+  location          String?
+  availability      String?
+  sourceFileName    String?
+  rawText           String?
+  normalizedData    Json?
+  user              User?    @relation("FreelancerAccount", fields: [userId], references: [id], onDelete: SetNull)
+  matches           Match[]
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([createdAt])
 }
 
 model Match {
-  id           String             @id @default(cuid())
+  id           String            @id @default(cuid())
   jobId        String
   freelancerId String
   score        Int
   resultData   Json
-  job          Job                @relation(fields: [jobId], references: [id], onDelete: Cascade)
-  freelancer   FreelancerProfile  @relation(fields: [freelancerId], references: [id], onDelete: Cascade)
+  job          Job               @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  freelancer   FreelancerProfile @relation(fields: [freelancerId], references: [id], onDelete: Cascade)
   roadmap      Roadmap?
-  createdAt    DateTime           @default(now())
+  createdAt    DateTime          @default(now())
 
   @@unique([jobId, freelancerId])
   @@index([score])

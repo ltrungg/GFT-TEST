@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { logoutAction } from "@/lib/auth/actions";
+import { getCurrentUser } from "@/lib/auth/session";
+import { roleLabels } from "@/lib/auth/authorization";
 
 const navigation = [
   { href: "/jobs", label: "Jobs" },
@@ -6,7 +9,9 @@ const navigation = [
   { href: "/how-it-works", label: "How It Works" }
 ];
 
-export function SiteHeader() {
+export async function SiteHeader() {
+  const user = await getCurrentUser();
+
   return (
     <header className="site-header">
       <div className="site-header-inner">
@@ -23,9 +28,20 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <Link className="button button-primary button-small" href="/jobs/create">
-          Post a Job
-        </Link>
+        <div className="site-header-actions">
+          {user ? (
+            <>
+              <Link className="role-chip" href="/dashboard">{roleLabels[user.role]}</Link>
+              <form action={logoutAction}>
+                <button className="button button-secondary button-small" type="submit">Log out</button>
+              </form>
+            </>
+          ) : (
+            <Link className="button button-primary button-small" href="/login">
+              Sign in
+            </Link>
+          )}
+        </div>
       </div>
     </header>
   );

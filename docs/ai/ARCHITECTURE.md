@@ -1,77 +1,90 @@
 # Architecture
 
-This file describes both the current architecture and explicitly proposed
-changes. Never present a proposal as an implemented component.
+This file describes the current architecture and explicitly proposed changes.
+Current and proposed components must not be presented as the same thing.
 
 ## Current Architecture
 
 Status: Verified
 
-This workspace contains the FitLance application scaffold and the seven
-document memory protocol. The scaffold has a Next.js/TypeScript web shell,
-domain contracts, a deterministic matcher, a Prisma schema, synthetic fixtures,
-and a health route. AI provider calls, PDF extraction, persistence operations,
-and the complete product flow are not implemented yet.
+FitLance is a Next.js/TypeScript App Router application backed by Prisma and
+PostgreSQL. It contains a server-side AI provider boundary, PDF text
+extraction, deterministic matching, persisted roadmaps, session authentication,
+and role-based access control. Synthetic IT fixtures are used for repeatable
+local demonstrations.
 
-The repository has one instruction entry point, seven specialized memory
-documents, and the following application boundaries:
+The repository also contains the seven-document agent memory protocol. The
+protocol is separate from the application runtime and remains the source of
+session workflow rules.
 
 ```text
 AGENTS.md
     |
-    +-- docs/ai/DIRECTIVES.md
-    +-- docs/ai/RESEARCH.md
-    +-- docs/ai/AI_SESSION.md
-    +-- docs/ai/ARCHITECTURE.md
-    +-- docs/ai/DATA_LOCATIONS.md
-    +-- docs/ai/RULES.md
-    +-- docs/ai/IMPORTANT.md
+    +-- docs/ai/                 seven durable agent documents
     |
-    +-- src/app/                 Next.js web shell and routes
-    +-- src/features/            Domain types
-    +-- src/lib/ai/              AI contracts and provider interface
-    +-- src/lib/matching/        Deterministic score boundary
-    +-- prisma/                  Persistence schema
-    +-- data/seed/               Synthetic fixtures
+    +-- src/app/                 pages, forms, and API routes
+    +-- src/components/          shared visual components
+    +-- src/features/            domain contracts/types
+    +-- src/lib/auth/            scrypt passwords, sessions, RBAC
+    +-- src/lib/ai/              Gemini, fallback, and Zod contracts
+    +-- src/lib/documents/       PDF validation and text extraction
+    +-- src/lib/matching/        deterministic score engine
+    +-- src/lib/mvp/             service orchestration and server actions
+    +-- prisma/                  schema, generated client boundary, seed
+    +-- data/seed/               synthetic IT jobs and profiles
 ```
 
-## Information Flow
+## Runtime flow
 
 ```text
-Start session
-    -> read AGENTS.md and all seven documents
-    -> verify documented state
-    -> perform work
-    -> create checkpoints during long sessions
-    -> review and update project memory
-    -> leave an exact next action
-    -> next session
+Job form -> provider extraction -> Zod Job JSON -> Prisma Job
+CV PDF/text -> PDF extraction -> provider extraction -> Zod Freelancer JSON
+Job + profiles -> deterministic matcher -> Prisma Match
+Match gaps -> provider roadmap -> Zod Roadmap JSON -> Prisma Roadmap
 ```
 
-FitLance runtime flow:
+The provider uses Gemini only when `GEMINI_API_KEY` is configured. Otherwise it
+uses the deterministic fallback provider. The language model never owns the
+numeric score, matched skills, missing skills, or score explanation.
 
-```text
-Job text + CV PDF
-       -> validated domain contracts
-       -> deterministic matching
-       -> score, reasons, and skill gap
-       -> roadmap generation
-```
+## Current boundaries
 
-## Boundaries
+- `src/app` owns route composition, forms, redirects, loading states, and
+  visible errors.
+- `src/lib/auth` owns password hashing, session cookies, user lookup, and
+  permission guards.
+- `src/lib/ai` owns provider selection, prompts, JSON parsing, and Zod
+  validation.
+- `src/lib/documents` owns PDF type/size checks and text extraction.
+- `src/lib/matching` owns aliases, weights, evidence, score breakdown, and
+  explanations.
+- `src/lib/mvp` owns use-case orchestration, persistence, and ownership checks.
+- `prisma/schema.prisma` owns users, sessions, skills, jobs, profiles, matches,
+  and roadmaps.
 
-- `AGENTS.md` defines the operating workflow.
-- `README.md` explains FitLance to human users.
-- `HUONGDAN.md` contains the local setup and demo run guide.
-- `docs/ARCHITECTURE.md` contains the detailed product architecture.
-- `DIRECTIVES.md` contains current work, not historical work.
-- `AI_SESSION.md` contains historical work, not active rules.
-- `RULES.md` contains durable behavior.
-- `IMPORTANT.md` contains non-negotiable project-wide constraints.
-- `RESEARCH.md` contains evidence-backed knowledge.
-- `DATA_LOCATIONS.md` contains location records, not copied artifact contents.
+## Current API surface
 
-## Architectural Decisions
+| Route | Current responsibility |
+| --- | --- |
+| `GET /api/health` | Report `FitLance`, `ok`, and `mvp-runtime`. |
+| `POST /api/auth/login` | Verify credentials and create a session. |
+| `POST /api/auth/logout` | Destroy the current session. |
+| `GET /api/auth/me` | Return the current authenticated user. |
+| `GET/POST /api/jobs` | List visible jobs or create/match a job. |
+| `GET/POST /api/freelancers` | List profiles or parse/upsert a profile. |
+| `GET/POST /api/jobs/:jobId/matches` | Read or recalculate authorized matches. |
+| `POST /api/matches/:matchId/roadmap` | Generate and persist an authorized roadmap. |
+| Server actions | Provide the same protected job, profile, matching, and roadmap flow to the UI. |
+
+## Current authorization model
+
+`ADMIN` can access all MVP workspaces. `CUSTOMER` can create jobs, browse
+profiles, run matching for owned jobs, and view those matches. `FREELANCER` can
+create/update the linked profile, browse active jobs, and view match details
+linked to that profile. Ownership checks are enforced in the service layer in
+addition to page/API guards.
+
+## Architectural decisions
 
 ### ADR-001: Use Seven Separate Memory Documents
 
@@ -84,8 +97,8 @@ prevent historical notes from being mistaken for current truth.
 
 Status: Accepted
 
-Plain Markdown keeps the agent protocol portable and reviewable while allowing
-the FitLance runtime to evolve independently in `src/` and `prisma/`.
+Plain Markdown keeps the agent protocol portable and reviewable while the
+FitLance runtime evolves independently in `src/` and `prisma/`.
 
 ### ADR-003: Keep Matching Deterministic
 
@@ -94,14 +107,23 @@ Status: Accepted
 The model may normalize text and draft a roadmap, but code owns score weights,
 skill aliases, matched skills, missing skills, and explanations.
 
-## Remaining Proposed Work
+### ADR-004: Use an Optional Provider With a Deterministic Fallback
+
+Status: Accepted
+
+The fallback makes the local demo and tests reproducible without requiring a
+live API key. A configured Gemini failure remains visible so production callers
+do not mistake a provider outage for a successful AI result.
+
+## Proposed Work
 
 Status: Proposed; not implemented in the current workspace.
 
-- Implement the server-side AI adapters with strict schema validation.
-- Add PDF type/size validation and text extraction.
-- Add the planned HTTP operations for jobs, freelancer parsing, matches, and
-  roadmaps.
-- Implement application persistence operations over the synchronized Prisma
-  schema; the synthetic seed command is already available.
-- Complete the result UI and end-to-end error states.
+- Replace development `db push` usage with reviewed Prisma migrations for
+  production.
+- Add raw CV retention/deletion and upload isolation policies.
+- Add registration, password reset, rate limiting, and a full CSRF review.
+- Add provider retry/backoff, telemetry, and cost controls.
+- Add browser-level visual regression and API integration coverage.
+- Add marketplace capabilities such as messaging, payments, bidding, and
+  portfolio integrations only after the Track A flow is stable.

@@ -7,58 +7,52 @@ entry before relying on it when files may have moved or been regenerated.
 
 | Item | Location | Type | Status | Notes |
 | --- | --- | --- | --- | --- |
-| Workspace/Git root | `.` | Canonical | Verified | Git initialized on branch `main`; initial release commit `94ac70c` is published and the worktree is clean. |
-| Human introduction | `README.md` | Canonical | Verified | FitLance product overview and local setup. |
+| Workspace/Git root | `.` | Canonical | Verified | Repository root on branch `main`; the current implementation is being prepared for publication. |
+| Human introduction | `README.md` | Canonical | Verified | FitLance product overview, setup, demo accounts, routes, and limitations. |
+| Local run guide | `HUONGDAN.md` | Canonical | Verified | Environment, Prisma, seed, demo, and security instructions. |
 | License | `LICENSE` | Canonical | Verified | MIT License for FitLance. |
 | Agent entry point | `AGENTS.md` | Canonical | Verified | Mandatory workflow for compatible agents. |
 | Agent memory | `docs/ai/` | Canonical | Verified | Contains all seven required documents. |
-| Product architecture | `docs/ARCHITECTURE.md` | Canonical | Verified | Current FitLance boundaries and planned API shape. |
-| Product design specification | `docs/DESIGN.txt` | Canonical | Verified | Source design requirements for all MVP screens and states. |
-| Design implementation notes | `design.md` | Canonical | Verified | Route map and visual tokens derived from the design spec and preview. |
+| Product architecture | `docs/ARCHITECTURE.md` | Canonical | Verified | Current MVP boundaries, data flow, API routes, and role matrix. |
+| Product design specification | `docs/DESIGN.txt` | Canonical | Verified | Original visual and product requirements. |
+| Design implementation notes | `design.md` | Canonical | Verified | FitLance route map and implementation notes derived from the specification and preview. |
+| Test brief | `Äá»€ BÃ€I.txt` | Canonical | Verified | Track A requirements and submission checklist. |
+| AI pipeline sketch | `AI PIPELINE.txt` | Canonical | Verified | Intended extraction, deterministic matching, and roadmap flow. |
 | Current directives | `docs/ai/DIRECTIVES.md` | Canonical | Verified | Active priorities and handoff. |
 | Session history | `docs/ai/AI_SESSION.md` | Canonical | Verified | Chronological durable work record. |
-| Test brief | `ĐỀ BÀI.txt` | Canonical | Verified | Track A requirements and submission checklist. |
-| AI pipeline sketch | `AI PIPELINE.txt` | Canonical | Verified | Intended extraction, matching, and roadmap flow. |
-| Working guide | `HUONGDAN.md` | Canonical | Verified | FitLance local setup, security rules, and demo path. |
-| Local configuration notes | `info.txt` | Temporary | Sensitive | Contains credential material; rotate values, do not commit, and do not copy into documentation. |
-| Local environment | `.env` | Temporary | Sensitive | Populated from local configuration notes; ignored by Git and must never be committed or logged. |
+| Research record | `docs/ai/RESEARCH.md` | Canonical | Verified | Evidence-backed technical findings. |
+| Durable rules | `docs/ai/RULES.md` | Canonical | Verified | Session and Git discipline. |
+| Critical constraints | `docs/ai/IMPORTANT.md` | Canonical | Verified | Active project-wide boundaries. |
+| Local configuration notes | `info.txt` | Temporary | Sensitive | Contains exposed credential material; ignored by Git and must not be copied or printed. |
+| Local environment | `.env` | Temporary | Sensitive | Contains local database/API configuration; ignored by Git and must never be committed or logged. |
 | Application manifest | `package.json` | Canonical | Verified | FitLance scripts and dependency declarations. |
-| Dependency lockfile | `package-lock.json` | Generated | Verified | Created by `npm install`; safe to recreate from `package.json`. |
-| Web application | `src/` | Canonical | Verified | Next.js shell, domain types, AI contracts, and matcher scaffold. |
-| Database schema | `prisma/schema.prisma` | Canonical | Verified | PostgreSQL model for jobs, freelancers, matches, and roadmaps. |
-| Synthetic fixtures | `data/seed/` | Canonical | Verified | Non-sensitive job and freelancer JSON for local testing. |
-| Installed dependencies | `node_modules/` | Generated | Verified | Local install output; ignored by Git and safe to recreate. |
+| Dependency lockfile | `package-lock.json` | Generated | Verified | Reproducible npm dependency lockfile. |
+| Web application | `src/` | Canonical | Verified | Next.js pages/API routes, auth, AI providers, PDF boundary, matching, and MVP services. |
+| Database schema | `prisma/schema.prisma` | Canonical | Verified | PostgreSQL models for users, sessions, skills, jobs, profiles, matches, and roadmaps. |
+| Database seed | `prisma/seed.ts` | Canonical | Verified | Upserts synthetic accounts, skill catalog, jobs, profiles, matches, and fallback roadmaps. |
+| Synthetic fixtures | `data/seed/` | Canonical | Verified | Non-sensitive IT job and freelancer JSON for local testing. |
+| Installed dependencies | `node_modules/` | Generated | Verified | Local install output; ignored and safe to recreate. |
 | Next build output | `.next/` | Generated | Verified | Created by `npm run build`; ignored and safe to recreate. |
 
 ## External Locations
 
 - GitHub remote: `https://github.com/ltrungg/GFT-TEST.git`.
-  Status: Verified and configured as `origin`; `origin/main` points to
-  `771414f`, with the initial application commit `94ac70c` as its parent.
-- Candidate sample CV: `C:\Users\ADMIN\Desktop\cv\GFT\Le_Trung_CV_Nhan_Vien_AI_Ung_Dung_GFT.pdf`.
-  Status: Verified external input; copy or reference only with user authorization.
+  Status: Verified and configured as `origin`; publication must be checked
+  against the final local commit SHA.
+- Supabase-hosted PostgreSQL configured through local `.env`.
+  Status: Verified by `npx prisma db push` and a Prisma count query; secret
+  values are intentionally not recorded here.
+- Lovable preview: `https://preview--talent-match-ai-74.lovable.app/`.
+  Status: Read-only visual reference used for the FitLance UI interpretation.
 
-## Artifact Locations for Adopters
+## Artifact Handling
 
-Projects adopting this template should register important locations such as:
-
-- Ghidra projects and decompiler output;
-- original and working copies of binaries such as `libmod.so`;
-- symbol, string, and disassembly dumps;
-- runtime logs, crash dumps, and test captures;
-- generated assets and build output; and
-- external datasets, mounted directories, and tool workspaces.
-
-## Entry Requirements
-
-For every important location, record:
-
-- a stable item name and its exact path;
-- whether the path is repository-relative or external;
-- whether the item is canonical, generated, temporary, or safe to recreate;
-- current existence and verification status;
-- version, checksum, architecture, or build identifier when applicable;
-- the command or tool that creates it; and
-- any handling rule needed to prevent accidental overwrite or deletion.
+- Raw CV files are ignored by the repository (`*.pdf`) and must not be added to
+  the seed fixtures or documentation.
+- Large logs and generated binaries belong outside Markdown files. Record a
+  path, checksum, and reproduction method only when such an artifact becomes
+  necessary.
+- Generated `node_modules/` and `.next/` can be recreated with `npm install`
+  and `npm run build`.
 
 Never store credentials or secret values in this file.

@@ -1,0 +1,191 @@
+[
+  {
+    "id": "job-java-fintech",
+    "title": "Java Backend Developer for payment services",
+    "summary": "Build reliable payment and reconciliation services for a digital finance platform.",
+    "responsibilities": ["Design Spring Boot REST services.", "Improve query performance and service observability.", "Write integration tests and technical documentation."],
+    "domain": "Fintech",
+    "category": "Backend Developer",
+    "location": "Ho Chi Minh City",
+    "workMode": "Hybrid",
+    "budgetMin": 1800,
+    "budgetMax": 2800,
+    "skills": [
+      { "name": "Java", "required": true, "minLevel": "intermediate" },
+      { "name": "Spring Boot", "required": true, "minLevel": "intermediate" },
+      { "name": "MySQL", "required": true, "minLevel": "beginner" },
+      { "name": "Automated testing", "required": true, "minLevel": "beginner" },
+      { "name": "Docker", "required": false, "minLevel": "beginner" }
+    ],
+    "experienceLevel": "mid",
+    "missingInformation": ["Expected start date"]
+  },
+  {
+    "id": "job-angular-saas",
+    "title": "Frontend Developer for a SaaS admin console",
+    "summary": "Build accessible dashboards and reusable components for a B2B SaaS product.",
+    "responsibilities": ["Implement responsive screens from product designs.", "Create reusable Angular components and forms.", "Collaborate with backend engineers on API integration."],
+    "domain": "SaaS",
+    "category": "Frontend Developer",
+    "location": "Hanoi",
+    "workMode": "Remote",
+    "budgetMin": 1200,
+    "budgetMax": 2200,
+    "skills": [
+      { "name": "Angular", "required": true, "minLevel": "intermediate" },
+      { "name": "TypeScript", "required": true, "minLevel": "intermediate" },
+      { "name": "HTML/CSS", "required": true, "minLevel": "intermediate" },
+      { "name": "REST API", "required": true, "minLevel": "beginner" },
+      { "name": "Cypress", "required": false, "minLevel": "beginner" }
+    ],
+    "experienceLevel": "mid",
+    "missingInformation": []
+  },
+  {
+    "id": "job-qa-automation",
+    "title": "QA Automation Engineer for a logistics platform",
+    "summary": "Increase regression coverage for a logistics web platform and its partner APIs.",
+    "responsibilities": ["Create test plans from product requirements.", "Build maintainable browser and API automation.", "Report defects with reproducible evidence."],
+    "domain": "Logistics",
+    "category": "Tester",
+    "location": "Da Nang",
+    "workMode": "Remote",
+    "budgetMin": 1000,
+    "budgetMax": 1900,
+    "skills": [
+      { "name": "Automated testing", "required": true, "minLevel": "intermediate" },
+      { "name": "Selenium", "required": true, "minLevel": "beginner" },
+      { "name": "API testing", "required": true, "minLevel": "beginner" },
+      { "name": "SQL", "required": false, "minLevel": "beginner" },
+      { "name": "Jira", "required": false, "minLevel": "beginner" }
+    ],
+    "experienceLevel": "junior",
+    "missingInformation": ["Test environment details"]
+  },
+  {
+    "id": "job-devops-aws",
+    "title": "DevOps Engineer for a cloud migration",
+    "summary": "Make a small SaaS platform safer to deploy and easier to observe in AWS.",
+    "responsibilities": ["Create repeatable CI/CD pipelines.", "Containerize services and manage environments.", "Improve monitoring, logging and incident runbooks."],
+    "domain": "SaaS",
+    "category": "DevOps / Cloud",
+    "location": "Remote",
+    "workMode": "Contract",
+    "budgetMin": 2200,
+    "budgetMax": 3600,
+    "skills": [
+      { "name": "AWS", "required": true, "minLevel": "intermediate" },
+      { "name": "Docker", "required": true, "minLevel": "intermediate" },
+      { "name": "CI/CD", "required": true, "minLevel": "intermediate" },
+      { "name": "Kubernetes", "required": false, "minLevel": "beginner" },
+      { "name": "Git", "required": true, "minLevel": "beginner" }
+    ],
+    "experienceLevel": "senior",
+    "missingInformation": ["Current cloud account architecture"]
+  },
+  {
+    "id": "job-data-platform",
+    "title": "Data Engineer for an analytics platform",
+    "summary": "Build reliable data pipelines and warehouse models for product and finance reporting.",
+    "responsibilities": ["Ingest data from APIs and relational databases.", "Design SQL models and data quality checks.", "Document pipeline ownership and operational alerts."],
+    "domain": "Fintech",
+    "category": "Data Engineer",
+    "location": "Ho Chi Minh City",
+    "workMode": "Hybrid",
+    "budgetMin": 1800,
+    "budgetMax": 3000,
+    "skills": [
+      { "name": "Python", "required": true, "minLevel": "intermediate" },
+      { "name": "SQL", "required": true, "minLevel": "intermediate" },
+      { "name": "PostgreSQL", "required": true, "minLevel": "beginner" },
+      { "name": "Docker", "required": false, "minLevel": "beginner" },
+      { "name": "AWS", "required": false, "minLevel": "beginner" }
+    ],
+    "experienceLevel": "mid",
+    "missingInformation": ["Data volume and SLA"]
+  },
+  {
+    "id": "job-react-native",
+    "title": "React Native Developer for a health mobile MVP",
+    "summary": "Turn approved mobile screens into a tested first release for a health product.",
+    "responsibilities": ["Implement mobile flows with React Native and Expo.", "Integrate REST APIs and handle offline states.", "Add unit and device-level tests for critical flows."],
+    "domain": "Healthcare",
+    "category": "Mobile Developer",
+    "location": "Remote",
+    "workMode": "Part-time",
+    "budgetMin": 1400,
+    "budgetMax": 2400,
+    "skills": [
+      { "name": "React Native", "required": true, "minLevel": "intermediate" },
+      { "name": "JavaScript", "required": true, "minLevel": "intermediate" },
+      { "name": "REST API", "required": true, "minLevel": "beginner" },
+      { "name": "Automated testing", "required": false, "minLevel": "beginner" },
+      { "name": "TypeScript", "required": false, "minLevel": "beginner" }
+    ],
+    "experienceLevel": "mid",
+    "missingInformation": ["App store ownership"]
+  },
+  {
+    "id": "job-security-api",
+    "title": "Application Security Engineer for API review",
+    "summary": "Review APIs and delivery practices for common application security risks.",
+    "responsibilities": ["Threat model public API flows.", "Run practical security checks and explain findings.", "Work with engineers on remediation and verification."],
+    "domain": "Fintech",
+    "category": "Security Engineer",
+    "location": "Hanoi",
+    "workMode": "Hybrid",
+    "budgetMin": 2200,
+    "budgetMax": 3800,
+    "skills": [
+      { "name": "Cybersecurity", "required": true, "minLevel": "intermediate" },
+      { "name": "REST API", "required": true, "minLevel": "intermediate" },
+      { "name": "Python", "required": false, "minLevel": "beginner" },
+      { "name": "Docker", "required": false, "minLevel": "beginner" },
+      { "name": "Git", "required": true, "minLevel": "beginner" }
+    ],
+    "experienceLevel": "senior",
+    "missingInformation": ["Security testing scope"]
+  },
+  {
+    "id": "job-ml-recommendation",
+    "title": "Machine Learning Engineer for recommendations",
+    "summary": "Prototype a recommendation service and make its evaluation measurable.",
+    "responsibilities": ["Prepare training data and evaluation splits.", "Train and compare recommendation approaches.", "Expose a small inference API with monitoring notes."],
+    "domain": "E-commerce",
+    "category": "AI / Machine Learning Engineer",
+    "location": "Ho Chi Minh City",
+    "workMode": "Remote",
+    "budgetMin": 2000,
+    "budgetMax": 3500,
+    "skills": [
+      { "name": "Python", "required": true, "minLevel": "intermediate" },
+      { "name": "Machine Learning", "required": true, "minLevel": "intermediate" },
+      { "name": "SQL", "required": true, "minLevel": "beginner" },
+      { "name": "Docker", "required": false, "minLevel": "beginner" },
+      { "name": "REST API", "required": false, "minLevel": "beginner" }
+    ],
+    "experienceLevel": "mid",
+    "missingInformation": ["Dataset size and privacy constraints"]
+  },
+  {
+    "id": "job-dotnet-erp",
+    "title": ".NET Developer for an ERP integration",
+    "summary": "Extend an internal ERP integration with reliable services and background jobs.",
+    "responsibilities": ["Implement C#/.NET services and integrations.", "Work with SQL data models and production support.", "Write tests for billing and inventory workflows."],
+    "domain": "Logistics",
+    "category": ".NET Developer",
+    "location": "Hanoi",
+    "workMode": "Onsite",
+    "budgetMin": 1300,
+    "budgetMax": 2300,
+    "skills": [
+      { "name": "C#/.NET", "required": true, "minLevel": "intermediate" },
+      { "name": "SQL", "required": true, "minLevel": "intermediate" },
+      { "name": "REST API", "required": true, "minLevel": "beginner" },
+      { "name": "Automated testing", "required": false, "minLevel": "beginner" },
+      { "name": "Git", "required": true, "minLevel": "beginner" }
+    ],
+    "experienceLevel": "mid",
+    "missingInformation": []
+  }
+]

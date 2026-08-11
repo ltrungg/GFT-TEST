@@ -1,0 +1,278 @@
+[
+  {
+    "id": "profile-minh-anh",
+    "userId": "user-freelancer-minh-anh",
+    "displayName": "Nguyen Minh Anh",
+    "professionalTitle": "Frontend Developer",
+    "location": "Ho Chi Minh City",
+    "availability": "Available this week",
+    "summary": "Frontend developer with 3 years of experience building SaaS and e-commerce interfaces.",
+    "experienceLevel": "mid",
+    "domains": ["SaaS", "E-commerce"],
+    "skills": [
+      { "name": "React", "level": "advanced", "years": 3, "evidence": ["Built a responsive booking dashboard."] },
+      { "name": "TypeScript", "level": "intermediate", "years": 2, "evidence": ["Maintained typed frontend modules."] },
+      { "name": "Next.js", "level": "intermediate", "years": 2, "evidence": ["Delivered server-rendered product pages."] },
+      { "name": "HTML/CSS", "level": "advanced", "years": 3, "evidence": ["Created accessible responsive layouts."] },
+      { "name": "Git", "level": "intermediate", "years": 3, "evidence": ["Worked with pull requests and release branches."] }
+    ],
+    "projects": [
+      { "name": "Booking dashboard", "description": "Dashboard for schedules, customers and booking status.", "technologies": ["React", "TypeScript", "Next.js"] },
+      { "name": "Online store", "description": "Product browsing and checkout experience.", "technologies": ["React", "HTML/CSS", "Git"] }
+    ],
+    "education": ["BSc in Computer Science"],
+    "languages": ["Vietnamese", "English"],
+    "profileCompleteness": 92,
+    "portfolioLinks": ["https://portfolio.example.com/minh-anh"]
+  },
+  {
+    "id": "profile-quang-huy",
+    "userId": "user-freelancer-quang-huy",
+    "displayName": "Tran Quang Huy",
+    "professionalTitle": "Fullstack Developer",
+    "location": "Hanoi",
+    "availability": "Open for projects",
+    "summary": "Fullstack developer focused on React, Node.js and PostgreSQL business applications.",
+    "experienceLevel": "mid",
+    "domains": ["SaaS", "Logistics"],
+    "skills": [
+      { "name": "React", "level": "advanced", "years": 4, "evidence": ["Built internal operations dashboards."] },
+      { "name": "Node.js", "level": "advanced", "years": 4, "evidence": ["Designed REST services and background jobs."] },
+      { "name": "PostgreSQL", "level": "intermediate", "years": 3, "evidence": ["Designed relational schemas and indexes."] },
+      { "name": "Docker", "level": "intermediate", "years": 2, "evidence": ["Containerized local and staging services."] },
+      { "name": "Git", "level": "advanced", "years": 4, "evidence": ["Maintained CI checks and release branches."] }
+    ],
+    "projects": [
+      { "name": "Operations platform", "description": "Order, inventory and schedule management platform.", "technologies": ["React", "Node.js", "PostgreSQL", "Docker"] },
+      { "name": "Partner API", "description": "REST API for logistics partners.", "technologies": ["Node.js", "PostgreSQL", "Git"] }
+    ],
+    "education": ["BSc in Software Engineering"],
+    "languages": ["Vietnamese", "English"],
+    "profileCompleteness": 95,
+    "portfolioLinks": ["https://github.com/example/quang-huy"]
+  },
+  {
+    "id": "profile-bao-java",
+    "userId": null,
+    "displayName": "Bao Nguyen",
+    "professionalTitle": "Java Backend Developer",
+    "location": "Da Nang",
+    "availability": "Available next week",
+    "summary": "Backend engineer with payment and order service experience.",
+    "experienceLevel": "mid",
+    "domains": ["Fintech", "E-commerce"],
+    "skills": [
+      { "name": "Java", "level": "advanced", "years": 5, "evidence": ["Built payment and reconciliation services."] },
+      { "name": "Spring Boot", "level": "advanced", "years": 4, "evidence": ["Delivered REST APIs with Spring Boot."] },
+      { "name": "MySQL", "level": "intermediate", "years": 4, "evidence": ["Tuned queries for order workflows."] },
+      { "name": "Automated testing", "level": "intermediate", "years": 3, "evidence": ["Maintained integration test suites."] },
+      { "name": "Docker", "level": "beginner", "years": 1, "evidence": ["Used Docker for local service dependencies."] }
+    ],
+    "projects": [
+      { "name": "Payment gateway", "description": "Payment and reconciliation service.", "technologies": ["Java", "Spring Boot", "MySQL", "Docker"] },
+      { "name": "Order service", "description": "Order state and notification APIs.", "technologies": ["Java", "Spring Boot", "Automated testing"] }
+    ],
+    "education": ["BSc in Information Technology"],
+    "languages": ["Vietnamese", "English"],
+    "profileCompleteness": 90,
+    "portfolioLinks": ["https://github.com/example/bao-java"]
+  },
+  {
+    "id": "profile-thao-qa",
+    "userId": null,
+    "displayName": "Le Thao",
+    "professionalTitle": "QA Automation Engineer",
+    "location": "Ho Chi Minh City",
+    "availability": "Available this month",
+    "summary": "QA engineer focused on regression coverage, API checks and defect evidence.",
+    "experienceLevel": "junior",
+    "domains": ["Logistics", "SaaS"],
+    "skills": [
+      { "name": "Automated testing", "level": "intermediate", "years": 2, "evidence": ["Built regression suites for web workflows."] },
+      { "name": "Selenium", "level": "intermediate", "years": 2, "evidence": ["Automated browser checks for shipment flows."] },
+      { "name": "SQL", "level": "beginner", "years": 1, "evidence": ["Verified stored data with SQL queries."] },
+      { "name": "Git", "level": "beginner", "years": 1, "evidence": ["Managed test code in Git repositories."] }
+    ],
+    "projects": [
+      { "name": "Shipment regression suite", "description": "Browser automation for shipment booking.", "technologies": ["Selenium", "SQL", "Automated testing"] }
+    ],
+    "education": ["BSc in Information Systems"],
+    "languages": ["Vietnamese", "English"],
+    "profileCompleteness": 79,
+    "portfolioLinks": []
+  },
+  {
+    "id": "profile-duc-long",
+    "userId": null,
+    "displayName": "Pham Duc Long",
+    "professionalTitle": "DevOps Engineer",
+    "location": "Hanoi",
+    "availability": "Open for projects",
+    "summary": "Cloud engineer who helps small product teams ship safely and repeatably.",
+    "experienceLevel": "senior",
+    "domains": ["SaaS", "Fintech"],
+    "skills": [
+      { "name": "AWS", "level": "advanced", "years": 6, "evidence": ["Designed production AWS environments."] },
+      { "name": "Docker", "level": "advanced", "years": 5, "evidence": ["Containerized services and local environments."] },
+      { "name": "Kubernetes", "level": "intermediate", "years": 3, "evidence": ["Operated workloads on Kubernetes."] },
+      { "name": "CI/CD", "level": "advanced", "years": 5, "evidence": ["Built GitHub Actions deployment pipelines."] },
+      { "name": "Git", "level": "advanced", "years": 6, "evidence": ["Owned release workflows and code review standards."] }
+    ],
+    "projects": [
+      { "name": "Cloud migration", "description": "Migration from a single VM to managed AWS services.", "technologies": ["AWS", "Docker", "Kubernetes", "CI/CD"] }
+    ],
+    "education": ["BSc in Computer Networks"],
+    "languages": ["Vietnamese", "English"],
+    "profileCompleteness": 96,
+    "portfolioLinks": ["https://github.com/example/duc-long"]
+  },
+  {
+    "id": "profile-chi-data",
+    "userId": null,
+    "displayName": "Mai Chi",
+    "professionalTitle": "Data Engineer",
+    "location": "Ho Chi Minh City",
+    "availability": "Available next week",
+    "summary": "Data engineer working with Python, SQL and reliable reporting pipelines.",
+    "experienceLevel": "mid",
+    "domains": ["Fintech", "E-commerce"],
+    "skills": [
+      { "name": "Python", "level": "advanced", "years": 4, "evidence": ["Built ingestion and validation scripts."] },
+      { "name": "SQL", "level": "advanced", "years": 4, "evidence": ["Designed reporting models and complex queries."] },
+      { "name": "PostgreSQL", "level": "intermediate", "years": 3, "evidence": ["Operated warehouse source tables."] },
+      { "name": "Docker", "level": "beginner", "years": 1, "evidence": ["Ran reproducible pipeline environments."] },
+      { "name": "AWS", "level": "beginner", "years": 1, "evidence": ["Used object storage for raw datasets."] }
+    ],
+    "projects": [
+      { "name": "Analytics pipeline", "description": "Daily product and finance reporting pipeline.", "technologies": ["Python", "SQL", "PostgreSQL", "Docker"] }
+    ],
+    "education": ["MSc in Data Science"],
+    "languages": ["Vietnamese", "English"],
+    "profileCompleteness": 91,
+    "portfolioLinks": ["https://github.com/example/chi-data"]
+  },
+  {
+    "id": "profile-gia-han",
+    "userId": null,
+    "displayName": "Vo Gia Han",
+    "professionalTitle": "Mobile Developer",
+    "location": "Da Nang",
+    "availability": "Available this week",
+    "summary": "Mobile developer building cross-platform experiences for consumer applications.",
+    "experienceLevel": "mid",
+    "domains": ["Healthcare", "E-commerce"],
+    "skills": [
+      { "name": "React Native", "level": "advanced", "years": 4, "evidence": ["Shipped cross-platform mobile flows."] },
+      { "name": "JavaScript", "level": "advanced", "years": 5, "evidence": ["Built typed and untyped mobile modules."] },
+      { "name": "REST API", "level": "intermediate", "years": 4, "evidence": ["Integrated authentication and content APIs."] },
+      { "name": "TypeScript", "level": "intermediate", "years": 2, "evidence": ["Migrated mobile screens to TypeScript."] },
+      { "name": "Automated testing", "level": "beginner", "years": 1, "evidence": ["Added tests for critical navigation flows."] }
+    ],
+    "projects": [
+      { "name": "Care companion app", "description": "Mobile app for reminders and appointment tracking.", "technologies": ["React Native", "JavaScript", "REST API"] }
+    ],
+    "education": ["BSc in Software Engineering"],
+    "languages": ["Vietnamese", "English"],
+    "profileCompleteness": 88,
+    "portfolioLinks": ["https://portfolio.example.com/gia-han"]
+  },
+  {
+    "id": "profile-khanh-security",
+    "userId": null,
+    "displayName": "Nguyen Khanh",
+    "professionalTitle": "Application Security Engineer",
+    "location": "Hanoi",
+    "availability": "Open for projects",
+    "summary": "Security engineer focused on API threat modeling and practical remediation.",
+    "experienceLevel": "senior",
+    "domains": ["Fintech", "SaaS"],
+    "skills": [
+      { "name": "Cybersecurity", "level": "advanced", "years": 6, "evidence": ["Led application security reviews."] },
+      { "name": "REST API", "level": "advanced", "years": 5, "evidence": ["Threat modeled public API contracts."] },
+      { "name": "Python", "level": "intermediate", "years": 3, "evidence": ["Automated security checks with Python."] },
+      { "name": "Docker", "level": "beginner", "years": 2, "evidence": ["Used isolated containers for test environments."] },
+      { "name": "Git", "level": "advanced", "years": 6, "evidence": ["Integrated security checks in pull requests."] }
+    ],
+    "projects": [
+      { "name": "API security review", "description": "Threat model and remediation plan for payment APIs.", "technologies": ["Cybersecurity", "REST API", "Python"] }
+    ],
+    "education": ["BSc in Cybersecurity"],
+    "languages": ["Vietnamese", "English"],
+    "profileCompleteness": 94,
+    "portfolioLinks": ["https://github.com/example/khanh-security"]
+  },
+  {
+    "id": "profile-nam-ml",
+    "userId": null,
+    "displayName": "Hoang Nam",
+    "professionalTitle": "Machine Learning Engineer",
+    "location": "Ho Chi Minh City",
+    "availability": "Available this month",
+    "summary": "Machine learning engineer prototyping recommendation and classification services.",
+    "experienceLevel": "mid",
+    "domains": ["E-commerce", "SaaS"],
+    "skills": [
+      { "name": "Python", "level": "advanced", "years": 4, "evidence": ["Built model training and evaluation pipelines."] },
+      { "name": "Machine Learning", "level": "advanced", "years": 4, "evidence": ["Compared recommendation approaches with offline metrics."] },
+      { "name": "SQL", "level": "intermediate", "years": 3, "evidence": ["Prepared analytical datasets with SQL."] },
+      { "name": "REST API", "level": "beginner", "years": 1, "evidence": ["Exposed a small inference endpoint."] },
+      { "name": "Docker", "level": "beginner", "years": 1, "evidence": ["Packaged an inference service for testing."] }
+    ],
+    "projects": [
+      { "name": "Product recommender", "description": "Offline recommendation prototype with an inference API.", "technologies": ["Python", "Machine Learning", "SQL", "Docker"] }
+    ],
+    "education": ["MSc in Artificial Intelligence"],
+    "languages": ["Vietnamese", "English"],
+    "profileCompleteness": 89,
+    "portfolioLinks": ["https://github.com/example/nam-ml"]
+  },
+  {
+    "id": "profile-linh-dotnet",
+    "userId": null,
+    "displayName": "Doan Linh",
+    "professionalTitle": ".NET Developer",
+    "location": "Hanoi",
+    "availability": "Available next week",
+    "summary": "Backend developer with C#/.NET, SQL and enterprise integration experience.",
+    "experienceLevel": "mid",
+    "domains": ["Logistics", "SaaS"],
+    "skills": [
+      { "name": "C#/.NET", "level": "advanced", "years": 4, "evidence": ["Built ERP integration services."] },
+      { "name": "SQL", "level": "advanced", "years": 4, "evidence": ["Optimized reporting and inventory queries."] },
+      { "name": "REST API", "level": "intermediate", "years": 3, "evidence": ["Delivered internal integration APIs."] },
+      { "name": "Automated testing", "level": "beginner", "years": 1, "evidence": ["Added tests around billing workflows."] },
+      { "name": "Git", "level": "intermediate", "years": 4, "evidence": ["Worked with pull requests and release tags."] }
+    ],
+    "projects": [
+      { "name": "ERP integration", "description": "Inventory and billing integration services.", "technologies": ["C#/.NET", "SQL", "REST API"] }
+    ],
+    "education": ["BSc in Information Technology"],
+    "languages": ["Vietnamese", "English"],
+    "profileCompleteness": 87,
+    "portfolioLinks": ["https://github.com/example/linh-dotnet"]
+  },
+  {
+    "id": "profile-an-junior",
+    "userId": null,
+    "displayName": "Pham An",
+    "professionalTitle": "Junior Frontend Developer",
+    "location": "Remote",
+    "availability": "Available this month",
+    "summary": "Junior frontend developer building accessible interfaces and learning modern delivery practices.",
+    "experienceLevel": "junior",
+    "domains": ["SaaS"],
+    "skills": [
+      { "name": "JavaScript", "level": "intermediate", "years": 1, "evidence": ["Built small browser applications."] },
+      { "name": "Angular", "level": "beginner", "years": 1, "evidence": ["Implemented form and table components."] },
+      { "name": "HTML/CSS", "level": "intermediate", "years": 1, "evidence": ["Created responsive layouts from designs."] },
+      { "name": "Git", "level": "beginner", "years": 1, "evidence": ["Used feature branches for coursework projects."] }
+    ],
+    "projects": [
+      { "name": "Student dashboard", "description": "Responsive dashboard for course progress.", "technologies": ["JavaScript", "Angular", "HTML/CSS"] }
+    ],
+    "education": ["BSc student in Software Engineering"],
+    "languages": ["Vietnamese", "English"],
+    "profileCompleteness": 72,
+    "portfolioLinks": ["https://github.com/example/an-junior"]
+  }
+]

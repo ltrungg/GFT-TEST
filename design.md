@@ -22,16 +22,31 @@ Canonical spec: `docs/DESIGN.txt`
 | --- | --- |
 | `/` | Product landing page with match preview and four capabilities |
 | `/jobs` | Customer job directory with structured-status cards |
-| `/jobs/create` | Job input form with mock AI analysis state |
-| `/freelancers` | Freelancer directory with profile and fit cards |
-| `/freelancers/create` | CV upload/paste form with mock profile analysis |
+| `/login` | Session login for the seeded role accounts |
+| `/dashboard` | Role-aware workspace entry point |
+| `/jobs/create` | Protected job input form with server-side analysis |
+| `/freelancers` | Role-aware freelancer directory with profile and fit cards |
+| `/freelancers/create` | Protected CV upload/paste form with server-side analysis |
 | `/how-it-works` | Explainable matching workflow and score boundary |
 | `/jobs/[jobId]/matches` | Ranked freelancers for a job |
 | `/matches/[matchId]` | Score breakdown, skill gap, and roadmap |
+| `/admin` | Admin-only role and skill-catalog view |
 
 ## Interaction boundary
 
-The create pages currently demonstrate the intended loading/result states with
-local mock data. They do not send form values to Gemini or persist records yet.
-The visual UI must remain useful when those provider calls fail or return
-incomplete data.
+The create pages submit to server actions backed by Prisma. Job creation
+normalizes the description, stores the structured job, calculates and stores
+matches, and redirects to the ranking page. Profile creation accepts a PDF or
+pasted text, extracts/normalizes the profile, and upserts the signed-in
+freelancer profile.
+
+`GEMINI_API_KEY` selects the server-side Gemini provider. When it is absent,
+the deterministic fallback provider keeps the UI and end-to-end demo usable.
+Provider and validation errors are returned as visible form errors. The visual
+UI retains the loading, warning, and empty-state language from the canonical
+design specification.
+
+The authentication extension is intentionally small: session cookies are
+HttpOnly and role guards protect customer, freelancer, and admin actions. The
+full marketplace features listed as non-MVP in `docs/DESIGN.txt` remain out of
+scope.

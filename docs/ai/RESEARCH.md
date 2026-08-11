@@ -5,7 +5,47 @@ a raw activity log or a place for unsupported guesses.
 
 ## Verified Findings
 
-### Finding: FitLance Prisma Schema Is Applied and Synthetic Data Is Seeded
+### Finding: FitLance MVP Runtime Is Implemented
+
+Status: Verified
+
+Date: 2026-08-11
+
+Scope: Next.js application, server actions, API routes, and Prisma services
+
+Finding:
+
+The working tree contains the complete focused demo path: authenticated job
+creation, validated job normalization, PDF/text freelancer parsing,
+deterministic matching, persisted match results, and persisted roadmap
+generation. The UI reads from Prisma-backed services instead of the original
+static demo arrays for the main jobs, profiles, matches, and match-detail
+screens.
+
+Evidence:
+
+- `src/lib/mvp/service.ts` implements job/profile creation, matching, listing,
+  ownership checks, match lookup, and roadmap persistence.
+- `src/lib/mvp/actions.ts` connects the create and roadmap forms to those
+  services.
+- `src/app/api/jobs/route.ts`, `src/app/api/freelancers/route.ts`,
+  `src/app/api/jobs/[jobId]/matches/route.ts`, and
+  `src/app/api/matches/[matchId]/roadmap/route.ts` expose the HTTP operations.
+- `src/app/jobs/page.tsx`, `src/app/freelancers/page.tsx`,
+  `src/app/jobs/[jobId]/matches/page.tsx`, and `src/app/matches/[matchId]/page.tsx`
+  query the persisted runtime state.
+
+Implications:
+
+The original scaffold-only documentation was stale and needed to be replaced
+with an MVP handoff. The core GFT demonstration can be tested without adding a
+new application layer.
+
+Open questions:
+
+- Raw CV retention and deletion policy remains Unknown for production.
+
+### Finding: Prisma Schema and Synthetic IT Data Are Current
 
 Status: Verified
 
@@ -15,30 +55,103 @@ Scope: Connected PostgreSQL database
 
 Finding:
 
-The FitLance Prisma schema is synchronized to the connected PostgreSQL
-database. Synthetic Job and FreelancerProfile records were upserted using the
-repository seed script. No real CV or personal profile was copied into the
-database by this session.
+The connected PostgreSQL database is synchronized with
+`prisma/schema.prisma`. The current count query returned 4 users, 2 sessions,
+40 catalog skills, 10 jobs, 12 freelancer profiles, 120 matches, and 120
+roadmaps. The records are synthetic seed data and no real CV was inserted by
+the implementation.
 
 Evidence:
 
 - `npx prisma db push --schema .\\prisma\\schema.prisma` reported that the
-  database was in sync.
-- `npx prisma db pull --print --schema .\\prisma\\schema.prisma` returned the
-  four expected models: `Job`, `FreelancerProfile`, `Match`, and `Roadmap`.
-- `npm run db:seed` completed successfully.
+  database was already in sync and regenerated Prisma Client 6.19.3.
+- `npx prisma validate --schema .\\prisma\\schema.prisma` passed.
+- A Prisma count query against the configured database returned
+  `{"users":4,"sessions":2,"skills":40,"jobs":10,"freelancers":12,"matches":120,"roadmaps":120}`.
+- `prisma/seed.ts`, `data/seed/it-jobs.json`, and
+  `data/seed/it-freelancers.json` define the reproducible synthetic dataset.
 
 Implications:
 
-The persistence baseline is ready for API implementation. Provider-backed
-application writes remain unimplemented.
+The persistence baseline is ready for the MVP demo. Repeated `db push` remains
+appropriate only for this development setup; production needs reviewed
+migrations.
 
 Open questions:
 
-- Which retention and deletion policy should apply to raw CV text before any
-  production upload flow is enabled?
+- Whether existing session rows should be expired or retained is Unknown; no
+  cleanup was performed because user state is protected.
 
-### Finding: FitLance UI Routes Match the Design Specification and Preview
+### Finding: AI Output Is Kept Behind a Validated Provider Boundary
+
+Status: Verified
+
+Date: 2026-08-11
+
+Scope: `src/lib/ai/`
+
+Finding:
+
+`getAiProvider()` selects Gemini when `GEMINI_API_KEY` is present and selects a
+deterministic fallback when it is absent. Gemini JSON is parsed and validated
+against the job, freelancer, and roadmap Zod contracts. A configured provider
+failure is surfaced to the caller; an invalid response is not accepted as a
+valid domain object.
+
+Evidence:
+
+- `src/lib/ai/provider.ts` selects the provider from the server-side environment
+  variable.
+- `src/lib/ai/gemini-provider.ts` performs JSON generation and Zod validation.
+- `src/lib/ai/fallback-provider.ts` contains the synthetic IT skill catalog and
+  deterministic extraction/roadmap behavior.
+- `src/lib/ai/contracts.ts` defines the validation schemas used by the service.
+- `src/lib/ai/fallback-provider.test.ts` verifies fallback extraction and
+  roadmap shape.
+
+Implications:
+
+The demo is runnable without exposing or requiring a Gemini key. The numeric
+match score and matching explanations remain owned by the code-based engine.
+
+Open questions:
+
+- Gemini retry, timeout, rate-limit handling, and observability need stronger
+  production behavior.
+
+### Finding: Authentication and Role Guards Are Implemented
+
+Status: Verified
+
+Date: 2026-08-11
+
+Scope: `src/lib/auth/` and protected App Router pages
+
+Finding:
+
+Login creates a seven-day database-backed session with an HttpOnly cookie.
+Logout removes the current session. Page guards and service ownership checks
+distinguish `ADMIN`, `CUSTOMER`, and `FREELANCER` capabilities.
+
+Evidence:
+
+- `src/lib/auth/password.ts` uses scrypt and constant-time hash comparison.
+- `src/lib/auth/session.ts` hashes random session tokens before storing them.
+- `src/lib/auth/authorization.ts` defines permissions and redirect guards.
+- `src/app/login/`, `src/app/dashboard/`, and `src/app/admin/` provide the
+  authenticated UI entry points.
+- `src/lib/auth/authorization.test.ts` covers role capability separation.
+
+Implications:
+
+The UI and API share a server-side authorization boundary. Registration,
+password reset, rate limiting, and a complete CSRF review remain deferred.
+
+Open questions:
+
+- The production session revocation and account recovery policy is Unknown.
+
+### Finding: UI Implements the Design Specification With Small Auth Extensions
 
 Status: Verified
 
@@ -48,257 +161,71 @@ Scope: Next.js App Router UI
 
 Finding:
 
-The UI implements the five preview routes plus the two matching routes defined
-in `docs/DESIGN.txt`: `/`, `/jobs`, `/jobs/create`, `/freelancers`,
-`/freelancers/create`, `/how-it-works`, `/jobs/[jobId]/matches`, and
-`/matches/[matchId]`. Create pages include local mock loading and analysis
-states; they do not call Gemini yet.
+The five primary design routes plus matching/detail routes are implemented with
+the visual language recorded in `design.md`: light HR-tech workspace, blue
+actions, green match states, amber missing-information states, reusable cards,
+score rings, progress bars, loading states, and responsive layouts. Login,
+dashboard, and admin routes are additional MVP access-control screens.
 
 Evidence:
 
-- `docs/DESIGN.txt` was read as UTF-8 during this session.
-- The supplied preview exposed the navigation and five primary routes.
-- `npm run build` generated all eight application pages plus `/api/health`.
+- `docs/DESIGN.txt` is the canonical product/UI brief.
+- `design.md` records the route map and implementation boundary.
+- `src/app/globals.css` contains the shared visual tokens and responsive rules.
+- The supplied read-only preview was used as visual reference for the route
+  structure and navigation.
 
 Implications:
 
-The visual demo can be reviewed independently of provider credentials. The next
-implementation step is wiring these states to validated server operations.
+The visual demo can be reviewed independently of Gemini availability while
+the persistence and auth flows remain testable with synthetic data.
 
 Open questions:
 
-- The local PowerShell policy still prevents a temporary local HTTP server
-  smoke test from being launched by this agent.
+- Browser-level visual regression coverage is not configured.
 
-### Finding: FitLance Database Connection and Schema Are Verified
+### Finding: The GFT Brief Requires a Deterministic Score Boundary
 
-Status: Verified
-
-Date: 2026-08-11
-
-Scope: Prisma datasource and local `.env`
-
-Finding:
-
-The local `.env` contains the configured database URLs and Gemini key without
-printing their values. Prisma executed `SELECT 1` successfully through the
-configured datasource. The initially empty database was then synchronized
-with the FitLance schema using the explicitly authorized `prisma db push`.
-
-Evidence:
-
-- `.env` was generated locally from `info.txt` without outputting values.
-- `git check-ignore -v .env` confirmed the file is ignored.
-- `$sql = 'SELECT 1;'; $sql | npx prisma db execute --schema
-  .\\prisma\\schema.prisma --stdin` returned `Script executed successfully.`
-- `npx prisma db pull --print --schema .\\prisma\\schema.prisma` initially
-  returned `P4001 The introspected database was empty`.
-- `npx prisma db push --schema .\\prisma\\schema.prisma` later completed
-  successfully, and a subsequent introspection returned `Job`,
-  `FreelancerProfile`, `Match`, and `Roadmap`.
-
-Implications:
-
-Connectivity and credentials are usable, and the persistence baseline is ready
-for API implementation. Provider-backed application writes remain
-unimplemented.
-
-Open questions:
-
-- Which retention and deletion policy should apply to raw CV text before any
-  production upload flow is enabled?
-
-### Finding: FitLance Architecture Scaffold Builds Successfully
-
-Status: Verified
+Status: Verified historical requirement
 
 Date: 2026-08-11
 
-Scope: FitLance application scaffold
+Scope: `AI PIPELINE.txt`, repository test brief, and `docs/DESIGN.txt`
 
 Finding:
 
-The initial FitLance scaffold contains a Next.js web shell, TypeScript domain
-types, Zod contracts, a deterministic matching engine, Prisma schema, synthetic
-fixtures, and a health route.
-
-Evidence:
-
-- `npm install --no-audit --no-fund` completed and added 251 packages.
-- `npm run typecheck` passed.
-- `npm run test` passed with 1 test file and 2 tests.
-- `npx prisma validate` passed with non-secret placeholder database variables.
-- `npx prisma generate` passed with Prisma Client 6.19.3.
-- `npm run build` passed with Next.js 15.5.23 and generated `/` plus
-  `/api/health`.
-
-Implications:
-
-The repository is ready for feature implementation, but a successful build is
-not evidence that Gemini, PDF extraction, database connectivity, or HTTP
-runtime behavior works end to end.
-
-Open questions:
-
-- The local PowerShell policy rejected temporary background-process commands,
-  so the HTTP health smoke test has not been executed.
-- No real database or Gemini credential has been used.
-
-### Finding: The GFT Workspace Was Initially an Uninitialized Track A Baseline
-
-Status: Verified historical baseline
-
-Date: 2026-08-11
-
-Scope: Repository root and GFT test brief
-
-Finding:
-
-At the initial inspection, before the FitLance scaffold was created, the
-workspace contained the GFT brief, an AI pipeline sketch, and the
-seven-document protocol, but no application source, package manifest, Git
-metadata, `README.md`, or `LICENSE`.
-
-Evidence:
-
-- `Get-ChildItem -Force` at `C:\Users\ADMIN\Desktop\cv\GFT\test`.
-- `Test-Path` checks for `.git`, `README.md`, and `LICENSE` returned `False`.
-- `git status --short --branch` and `git remote -v` reported that the folder is
-  not a Git repository.
-- `ĐỀ BÀI.txt` and `AI PIPELINE.txt` were read as UTF-8 on
-  2026-08-11T19:01:44+07:00.
-
-Implications:
-
-This finding explains why the FitLance scaffold was created in the current
-session. Existing protocol statements describing a completed
-documentation-only publication must not be treated as the application
-implementation.
-
-Open questions:
-
-- None; the authoritative remote is now
-  `https://github.com/ltrungg/GFT-TEST.git` as recorded in
-  `docs/ai/DATA_LOCATIONS.md`.
-
-### Finding: The Brief's AI Pipeline Separates Probabilistic Extraction from Deterministic Matching
-
-Status: Verified
-
-Date: 2026-08-11
-
-Scope: `AI PIPELINE.txt` and Track A requirements
-
-Finding:
-
-The documented flow sends job text and extracted CV text through Gemini to
-produce structured JSON, then passes both structures to a code-based matching
-engine. The engine outputs a match score and skill gap; Gemini generates a
-roadmap from the gap.
+The intended flow sends unstructured job and CV text through structured AI
+extraction, then passes validated objects to a code-based matcher. The matcher
+owns the numeric score, matched skills, and skill gaps; AI may draft a roadmap.
 
 Evidence:
 
 - `AI PIPELINE.txt` in the repository root.
-- Track A requirements in `ĐỀ BÀI.txt` require explainable matching, scoring,
-  and a development path for low-scoring freelancers.
+- The Track A section of the repository test brief.
+- The matching weights and explanation boundary in `src/lib/matching/`.
 
 Implications:
 
-Schema validation and a deterministic matching engine are core correctness
-boundaries. The language model should not be the authority for the numeric
-score or its explanation.
+Schema validation and deterministic matching are correctness boundaries, not
+optional presentation details.
 
 Open questions:
 
-- The exact JSON fields, score weights, and skill-normalization rules remain
-  to be proposed and tested during implementation.
+- Future score calibration should be evaluated against labeled examples before
+  changing the current weights.
 
-## Proposed Direction
+## Historical Baseline
 
-### Proposal: Four-Day MVP Build With One Demonstrable End-to-End Flow
-
-Status: Proposed
-
-Date: 2026-08-11
-
-Scope: Track A submission
-
-Proposal:
-
-Use a small web application with server-side Gemini calls, validated JSON
-contracts, Prisma persistence, seeded fixtures, and a deterministic matcher.
-Prioritize a reliable demo over marketplace breadth.
-
-Evidence:
-
-- The seven-day test window ends on 2026-08-15, leaving a short implementation
-  window as of 2026-08-11.
-- The brief explicitly values scope selection, prioritization, completeness,
-  limitations, and clear presentation.
-
-Implications:
-
-The implementation should ship the core flow first and document deferred
-features honestly.
-
-Open questions:
-
-- The proposed framework, database mode, and deployment provider require
-  confirmation before implementation.
-
-### Finding: Codex Supports Repository-Level AGENTS.md Instructions
-
-Status: Verified
-
-Date: 2026-07-28
-
-Finding:
-
-Codex discovers `AGENTS.md` files before project work and supports layered
-instructions from the repository root toward the current working directory.
-
-Evidence:
-
-- OpenAI documentation: <https://learn.chatgpt.com/docs/agent-configuration/agents-md>
-
-Implications:
-
-The root `AGENTS.md` file can act as the automatic entry point for this memory
-protocol in Codex projects.
-
-### Finding: Codex Compacts Long Conversations
-
-Status: Verified
-
-Date: 2026-07-28
-
-Finding:
-
-Codex can compact conversations automatically and also provides a manual
-`/compact` command that summarizes earlier context to free context-window
-space.
-
-Evidence:
-
-- OpenAI documentation: <https://learn.chatgpt.com/docs/developer-commands?surface=cli>
-- OpenAI best practices: <https://learn.chatgpt.com/guides/best-practices>
-
-Implications:
-
-Important project state must be written to durable files before it depends on
-chat history that may later be summarized.
-
-## Hypotheses
-
-- Separating current directives, history, rules, and technical knowledge should
-  reduce incorrect continuation after context compaction. This has not yet been
-  measured with a formal evaluation suite.
+At the initial inspection on 2026-08-11, the workspace had only the GFT brief,
+the AI pipeline sketch, and the seven-document protocol. It had no application
+source, package manifest, Git metadata, README, or license. That state is
+historical and is superseded by the current FitLance runtime described above.
 
 ## Open Questions
 
-- Which AI coding agents natively recognize `AGENTS.md`?
-- Which parts of this protocol should be validated automatically in CI?
-- What is the smallest useful checkpoint frequency for different project sizes?
+- What CI check should enforce the seven-document protocol automatically?
+- What retention period and deletion workflow should govern raw CV text?
+- Which labeled examples should calibrate and regression-test the match score?
 
 ## Entry Format
 
@@ -306,7 +233,7 @@ chat history that may later be summarized.
 ### Finding: <short title>
 Status: Verified | Inferred | Proposed | Unknown
 Date: <ISO 8601 timestamp>
-Scope: <component, file, binary, or subsystem>
+Scope: <component, file, or subsystem>
 
 Finding:
 <what was learned>

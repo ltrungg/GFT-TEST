@@ -4,6 +4,64 @@ This file records completed work and durable session context in reverse
 chronological order. It is not a substitute for Git history; focus on intent,
 decisions, verification, failures, and handoff value.
 
+## 2026-08-11T22:13:31+07:00 - Implement and Verify FitLance MVP Runtime
+
+### Goal
+
+Continue the authorized FitLance implementation from the uncommitted working
+tree, reconcile the seven-document handoff with the actual runtime, verify the
+database and synthetic seed, and prepare a safe GitHub release.
+
+### Work Completed
+
+- Reconciled `AGENTS.md` and all seven `docs/ai/` documents with the current
+  source before editing.
+- Verified that Prisma schema synchronization, server-side AI/PDF boundaries,
+  persisted MVP services, session authentication, and RBAC are implemented.
+- Updated the health endpoint stage from `architecture-scaffold` to
+  `mvp-runtime`.
+- Updated `README.md`, `HUONGDAN.md`, `design.md`, and
+  `docs/ARCHITECTURE.md` with the current setup, routes, API surface, role
+  matrix, fallback behavior, and remaining hardening.
+- Replaced stale current-state claims in `docs/ai/IMPORTANT.md`,
+  `DIRECTIVES.md`, `ARCHITECTURE.md`, `DATA_LOCATIONS.md`, and `RESEARCH.md`.
+- Kept `.env` and `info.txt` ignored and out of the Git file set. No secret
+  value was printed or written to project documentation.
+
+### Verification
+
+- `npx prisma db push --schema .\\prisma\\schema.prisma`: passed; database
+  already in sync and Prisma Client regenerated.
+- `npx prisma validate --schema .\\prisma\\schema.prisma`: passed.
+- `npm run db:seed`: passed; seeded 4 users, 40 skills, 10 jobs, and 12
+  profiles. The count query returned 120 matches and 120 roadmaps as well as
+  2 existing session rows.
+- `npm run typecheck`: passed.
+- `npm run test`: passed; 4 test files and 6 tests.
+- `npm run build`: passed; Next.js generated all UI and API routes, including
+  `/api/health`.
+- `git diff --check`: passed before the release staging step.
+- No live Gemini request was made in this phase. Fallback provider and auth
+  behavior are covered by local tests; the configured key remains server-only.
+
+### Risks and Remaining Work
+
+- Credentials originating in `info.txt` remain exposed and must be rotated
+  before production use.
+- Raw CV retention/deletion, rate limiting, CSRF review, registration,
+  password reset, provider retries, and reviewed production migrations remain
+  pending.
+- The implementation is still uncommitted at this checkpoint; final Git
+  status and the remote SHA must be verified after publication.
+- No process, terminal, tab, or external analysis session was closed by this
+  phase.
+
+### Exact Next Action
+
+Inspect the complete staged diff without secrets, create the scoped FitLance
+implementation commit, push `main` to `origin`, verify the remote SHA and
+clean worktree, then re-read all seven memory documents for final handoff.
+
 ## 2026-08-11T21:03:33+07:00 - Commit and Publish FitLance Initial Release
 
 ### Goal

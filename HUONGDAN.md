@@ -4,19 +4,39 @@
 
 - Node.js 20 or newer.
 - npm 10 or newer.
-- A local PostgreSQL database or a verified hosted PostgreSQL database for the
-  persistence phase.
-- A rotated Gemini API key for the AI integration phase.
+- A local PostgreSQL database or a verified hosted PostgreSQL database.
+- A Gemini API key is optional. Leave `GEMINI_API_KEY` blank to use the
+  deterministic fallback provider during local testing.
 
 ## First run
 
 ```text
-copy .env.example .env.local
+copy .env.example .env
 npm install
+npx prisma generate
+npx prisma db push --schema .\\prisma\\schema.prisma
+npm run db:seed
 npm run dev
 ```
 
 Open `http://localhost:3000` after the development server starts.
+
+`npx prisma db push` is authorized for the empty development database used by
+this FitLance setup. Inspect the Prisma diff before applying it to any other
+database, and use reviewed migrations for production.
+
+## Environment
+
+Set these variables in the ignored `.env` file:
+
+- `DATABASE_URL`: pooled PostgreSQL connection used by Prisma Client.
+- `DIRECT_URL`: direct PostgreSQL connection used for Prisma schema commands.
+- `GEMINI_API_KEY`: optional server-side Gemini key.
+- `NEXT_PUBLIC_APP_NAME`: browser-safe product name.
+
+Never copy values from `info.txt` into source files or documentation. The
+credential material in that file is considered exposed and must be rotated
+before production use.
 
 ## Validation commands
 
@@ -24,6 +44,7 @@ Open `http://localhost:3000` after the development server starts.
 npm run typecheck
 npm run test
 npm run build
+npx prisma validate --schema .\\prisma\\schema.prisma
 ```
 
 Database commands require verified environment values and are available for
@@ -35,17 +56,39 @@ npm run db:push
 npm run db:seed
 ```
 
-## Security rules
-
-- Never commit `.env.local`, `info.txt`, API keys, database passwords, CV files,
-  or raw uploaded documents.
-- Rotate the credential material currently recorded in `info.txt` before any
-  external API or database request.
-- Keep Gemini calls on the server; never expose the API key in browser code.
-
 ## Demo path
 
-The target demo is: enter a job, upload a CV PDF, review normalized data, see a
-deterministic score with reasons, inspect skill gaps, and read the roadmap.
-Authentication, chat, payments, crawling, and vector search are not required
-for the first GFT submission.
+1. Sign in at `/login`.
+2. Use the customer account to post a job and inspect ranked matches.
+3. Use a freelancer account to upload a PDF CV or paste profile text.
+4. Open a match detail page and generate the skill-gap roadmap.
+
+Seeded accounts are synthetic local test accounts:
+
+```text
+customer@fitlance.local / Customer123!
+minhanh@fitlance.local / Freelancer123!
+quanghuy@fitlance.local / Freelancer123!
+admin@fitlance.local / Admin123!
+```
+
+## Runtime boundaries
+
+- Gemini calls stay on the server and their JSON output is validated with Zod.
+- If the key is absent, the fallback provider extracts the supported IT skill
+  catalog and generates a deterministic roadmap.
+- Scores, matched skills, missing skills, and reasons come from the code-based
+  matcher, not from the language model.
+- PDF uploads are limited to PDF files up to 5 MB and must contain readable
+  text.
+- The session token is stored in an HttpOnly cookie and only its hash is stored
+  in the database.
+
+## Security and deferred hardening
+
+- Never commit `.env`, `info.txt`, API keys, database passwords, CV files, or
+  raw uploaded documents.
+- Raw CV text is persisted by the MVP and needs a retention/deletion policy.
+- Production still needs credential rotation, rate limiting, CSRF review,
+  registration/password reset, stronger provider retry handling, and reviewed
+  Prisma migrations.

@@ -4,7 +4,7 @@ export function GET() {
   return NextResponse.json({
     name: "FitLance",
     status: "ok",
-    stage: "architecture-scaffold",
+    stage: "mvp-runtime",
     timestamp: new Date().toISOString()
   });
 }

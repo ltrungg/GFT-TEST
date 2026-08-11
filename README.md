@@ -7,30 +7,30 @@ roadmap.
 
 ## Current status
 
-This repository contains the initial FitLance UI architecture and route samples.
-The web shell, health endpoint, domain contracts, matching boundary, and mock
-create-page states are available after dependencies are installed. Gemini, PDF
-processing, persistence, and the complete user flow remain planned
-implementation work.
+The repository contains a focused MVP runtime. The UI, Prisma/PostgreSQL
+persistence, server-side AI boundary, PDF text extraction, deterministic
+matching, session authentication, and role-based access control are wired
+together. Gemini is optional for local development: when `GEMINI_API_KEY` is
+blank, a deterministic IT-focused fallback provider keeps the demo runnable.
+
+The seed data is synthetic and intended for testing only. Raw CV text is
+currently persisted for the MVP flow; a retention and deletion policy is still
+required before production use.
 
 ## Architecture
 
 ```text
-Job description ------------------+
-                                  |
-                                  v
-                         AI extraction + Zod
-                                  |
-CV PDF -> text extraction --------+
-                                  |
-                                  v
-                       deterministic match engine
-                          |                  |
-                          v                  v
-                  score + explanation    skill gap
-                                                 |
-                                                 v
-                                          roadmap generation
+Job description -> Gemini or fallback -> Zod Job JSON -> Prisma Job
+CV PDF/text -> PDF extraction -> Gemini or fallback -> Zod Freelancer JSON
+                                      |
+                                      v
+                          deterministic match engine
+                              |                  |
+                              v                  v
+                       Match score/reasons    skill gaps
+                                                     |
+                                                     v
+                                      Gemini or fallback roadmap -> Prisma
 ```
 
 The language model may normalize unstructured input and draft a roadmap. The
@@ -43,11 +43,19 @@ local run guide. See `design.md` for the route map and visual reference notes.
 ## Local setup
 
 1. Install Node.js 20 or newer.
-2. Copy `.env.example` to `.env.local`.
-3. Add credentials only to `.env.local` or a supported secret store.
-4. Install dependencies with `npm install`.
-5. Run the development server with `npm run dev`.
-6. Open `http://localhost:3000`.
+2. Copy `.env.example` to `.env` and set the PostgreSQL URLs. `GEMINI_API_KEY`
+   may remain blank when using the local fallback provider.
+3. Install dependencies with `npm install`.
+4. Generate the Prisma client with `npx prisma generate`.
+5. For an empty development database, run
+   `npx prisma db push --schema .\\prisma\\schema.prisma`.
+6. Seed synthetic IT data with `npm run db:seed`.
+7. Run the development server with `npm run dev`.
+8. Open `http://localhost:3000`.
+
+`db push` is appropriate for this empty development database. Production
+rollouts should use reviewed Prisma migrations and should not use
+`--accept-data-loss` without an explicit schema diff review.
 
 Useful checks:
 
@@ -55,18 +63,33 @@ Useful checks:
 npm run typecheck
 npm run test
 npm run build
+npx prisma validate --schema .\\prisma\\schema.prisma
 ```
 
-Do not copy values from `info.txt` into source files. Its credential material
-must be rotated before use.
+The health endpoint is available at `GET /api/health` and reports the
+`mvp-runtime` stage.
 
-## Planned submission flow
+## Demo flow
 
-1. Enter a customer job description.
-2. Upload a freelancer PDF.
-3. Review normalized Job and Freelancer JSON.
-4. Inspect the deterministic match score and reasons.
-5. Review skill gaps and the generated roadmap.
+1. Sign in at `/login` with a seeded demo account.
+2. As a customer, create a job at `/jobs/create`; FitLance normalizes it,
+   persists it, calculates matches, and opens the ranking.
+3. As a freelancer, create or update a profile at `/freelancers/create` by
+   uploading a PDF or pasting profile text.
+4. Open a match detail page to inspect the deterministic score, reasons, gaps,
+   and roadmap generation.
+
+Synthetic demo accounts:
+
+| Role | Email | Password |
+| --- | --- | --- |
+| Customer | `customer@fitlance.local` | `Customer123!` |
+| Freelancer | `minhanh@fitlance.local` | `Freelancer123!` |
+| Freelancer | `quanghuy@fitlance.local` | `Freelancer123!` |
+| Admin | `admin@fitlance.local` | `Admin123!` |
+
+These credentials are for local synthetic testing only. Replace or remove them
+before deploying the application.
 
 ## UI routes
 
@@ -76,5 +99,17 @@ must be rotated before use.
 - `/freelancers/create`
 - `/how-it-works`
 
-Authentication, messaging, payments, portfolio crawling, and vector search are
-deferred until the core demo is stable.
+## Application routes
+
+- `/`, `/login`, `/dashboard`
+- `/jobs`, `/jobs/create`, `/jobs/[jobId]/matches`
+- `/freelancers`, `/freelancers/create`
+- `/matches/[matchId]`, `/how-it-works`, `/admin`
+
+The API surface includes authentication, job/profile persistence, matching, the
+health check, and roadmap generation. See `docs/ARCHITECTURE.md` for the route
+matrix and permission boundaries.
+
+Messaging, payments, portfolio crawling, vector search, registration, password
+reset, rate limiting, CSRF review, and production migration management remain
+deferred hardening or future product work.
