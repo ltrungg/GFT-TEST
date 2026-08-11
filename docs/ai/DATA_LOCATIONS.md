@@ -34,7 +34,7 @@ entry before relying on it when files may have moved or been regenerated.
 
 - GitHub remote: `https://github.com/ltrungg/GFT-TEST.git`.
   Status: Verified and configured as `origin`; `origin/main` points to
-  `94ac70c` after the initial push.
+  `771414f`, with the initial application commit `94ac70c` as its parent.
 - Candidate sample CV: `C:\Users\ADMIN\Desktop\cv\GFT\Le_Trung_CV_Nhan_Vien_AI_Ung_Dung_GFT.pdf`.
   Status: Verified external input; copy or reference only with user authorization.
 
