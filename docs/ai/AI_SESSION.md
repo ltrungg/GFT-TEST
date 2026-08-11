@@ -4,6 +4,49 @@ This file records completed work and durable session context in reverse
 chronological order. It is not a substitute for Git history; focus on intent,
 decisions, verification, failures, and handoff value.
 
+## 2026-08-11T22:15:36+07:00 - Publish FitLance MVP and Close Handoff
+
+### Goal
+
+Publish the verified FitLance MVP implementation to the exact user-supplied
+GitHub repository and leave all seven memory documents consistent with the
+final workspace state.
+
+### Work Completed
+
+- Committed the implementation and synchronized documentation as
+  `45980f4a44eea3465bbb15d1d9eaa08343a70971` with message
+  `feat: ship FitLance MVP matching flow`.
+- Pushed `main` to `https://github.com/ltrungg/GFT-TEST.git`.
+- Verified that the local branch tracks `origin/main`, and the remote branch
+  reports the same full SHA.
+- Updated `DIRECTIVES.md` and `DATA_LOCATIONS.md` with the published release
+  state. The other five memory documents were reviewed; only the documents
+  whose current facts changed were edited during this session.
+
+### Verification
+
+- `git ls-remote origin refs/heads/main`: returned
+  `45980f4a44eea3465bbb15d1d9eaa08343a70971`.
+- `git status --short --branch`: clean `main...origin/main`.
+- `git ls-files` confirmed `.env` and `info.txt` are not tracked; `git
+  check-ignore -v` confirmed both remain ignored.
+- Prior phase checks remain valid: Prisma push/validate, idempotent seed,
+  typecheck, 4 test files/6 tests, build, and diff check all passed.
+
+### Risks and Remaining Work
+
+- Credentials originating in `info.txt` remain exposed and need rotation before
+  production use.
+- Raw CV retention/deletion, rate limiting, CSRF review, registration,
+  password reset, provider retries, and reviewed production migrations remain
+  pending.
+
+### Exact Next Action
+
+Start the next session by verifying the clean published commit, then prioritize
+credential rotation and production hardening before adding marketplace scope.
+
 ## 2026-08-11T22:13:31+07:00 - Implement and Verify FitLance MVP Runtime
 
 ### Goal

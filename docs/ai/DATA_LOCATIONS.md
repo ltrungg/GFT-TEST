@@ -7,7 +7,7 @@ entry before relying on it when files may have moved or been regenerated.
 
 | Item | Location | Type | Status | Notes |
 | --- | --- | --- | --- | --- |
-| Workspace/Git root | `.` | Canonical | Verified | Repository root on branch `main`; the current implementation is being prepared for publication. |
+| Workspace/Git root | `.` | Canonical | Verified | Repository root on branch `main`; release commit `45980f4` is published and the worktree was clean at verification. |
 | Human introduction | `README.md` | Canonical | Verified | FitLance product overview, setup, demo accounts, routes, and limitations. |
 | Local run guide | `HUONGDAN.md` | Canonical | Verified | Environment, Prisma, seed, demo, and security instructions. |
 | License | `LICENSE` | Canonical | Verified | MIT License for FitLance. |
@@ -16,7 +16,7 @@ entry before relying on it when files may have moved or been regenerated.
 | Product architecture | `docs/ARCHITECTURE.md` | Canonical | Verified | Current MVP boundaries, data flow, API routes, and role matrix. |
 | Product design specification | `docs/DESIGN.txt` | Canonical | Verified | Original visual and product requirements. |
 | Design implementation notes | `design.md` | Canonical | Verified | FitLance route map and implementation notes derived from the specification and preview. |
-| Test brief | `Äá»€ BÃ€I.txt` | Canonical | Verified | Track A requirements and submission checklist. |
+| Test brief | `ĐỀ BÀI.txt` | Canonical | Verified | Track A requirements and submission checklist. |
 | AI pipeline sketch | `AI PIPELINE.txt` | Canonical | Verified | Intended extraction, deterministic matching, and roadmap flow. |
 | Current directives | `docs/ai/DIRECTIVES.md` | Canonical | Verified | Active priorities and handoff. |
 | Session history | `docs/ai/AI_SESSION.md` | Canonical | Verified | Chronological durable work record. |
@@ -37,8 +37,8 @@ entry before relying on it when files may have moved or been regenerated.
 ## External Locations
 
 - GitHub remote: `https://github.com/ltrungg/GFT-TEST.git`.
-  Status: Verified and configured as `origin`; publication must be checked
-  against the final local commit SHA.
+  Status: Verified and configured as `origin`; `origin/main` points to
+  `45980f4a44eea3465bbb15d1d9eaa08343a70971`.
 - Supabase-hosted PostgreSQL configured through local `.env`.
   Status: Verified by `npx prisma db push` and a Prisma count query; secret
   values are intentionally not recorded here.
