@@ -4,6 +4,58 @@ This file records completed work and durable session context in reverse
 chronological order. It is not a substitute for Git history; focus on intent,
 decisions, verification, failures, and handoff value.
 
+## 2026-08-11T23:01:35+07:00 - Close the Six-Part MVP Goal
+
+### Goal
+
+Finish the requirement-by-requirement audit and publish the Gemini model repair
+with evidence that database design, authentication, authorization, MVP
+features, synthetic IT data, and testing are all complete for the current MVP
+scope.
+
+### Work Completed
+
+- Published the Gemini model repair in commit `3cdb02224b61bde0e8e6dc9f290163edf5c0e7c6`.
+- Verified the exact GitHub remote remains
+  `https://github.com/ltrungg/GFT-TEST.git` and `main` tracks `origin/main`.
+- Verified the database schema, seeded IT taxonomy/data, login/logout, RBAC,
+  job/profile normalization, deterministic matching, and roadmap generation
+  against the live runtime.
+- Left the existing user server on port 3000 untouched and closed only the
+  temporary smoke server on port 3137 created by this audit.
+
+### Verification
+
+- `npx prisma db push --schema .\\prisma\\schema.prisma`: database already in
+  sync.
+- `npx prisma validate --schema .\\prisma\\schema.prisma`: passed.
+- Seed acceptance counts: 4 users, 40 skills, 10 jobs, 12 profiles, 120
+  matches, and 120 roadmaps; no temporary smoke job remains.
+- `npm run typecheck`: passed.
+- `npm run test`: passed; 4 test files and 6 tests.
+- `npm run build`: passed; all UI/API routes generated.
+- Live Gemini model probe: `gemini-flash-latest` HTTP 200.
+- Live API smoke: customer login/logout and data access passed; freelancer job
+  mutation denied with HTTP 403; admin page returned HTTP 200; live job,
+  profile, and roadmap mutations succeeded, with one bounded profile retry
+  after a provider HTTP 503.
+- `git diff --check`: passed; `.env` and `info.txt` remain ignored and
+  untracked; remote tip matched local HEAD before this documentation update.
+
+### Remaining Risks
+
+- Credential material from `info.txt` remains exposed and must be rotated before
+  production use.
+- Raw CV retention/deletion, rate limiting, CSRF review, registration,
+  password reset, provider retry/backoff, and reviewed production migrations
+  remain production hardening, not MVP gaps.
+
+### Exact Next Action
+
+The six-part MVP goal is complete. The next session should verify the clean
+published tip, then work only on credential rotation and production hardening
+unless the user expands the product scope.
+
 ## 2026-08-11T22:57:16+07:00 - Audit and Repair the Full MVP Goal
 
 ### Goal
