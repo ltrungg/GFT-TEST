@@ -32,6 +32,7 @@ Set these variables in the ignored `.env` file:
 - `DATABASE_URL`: pooled PostgreSQL connection used by Prisma Client.
 - `DIRECT_URL`: direct PostgreSQL connection used for Prisma schema commands.
 - `GEMINI_API_KEY`: optional server-side Gemini key.
+- `GEMINI_MODEL`: optional model override; defaults to `gemini-flash-latest`.
 - `NEXT_PUBLIC_APP_NAME`: browser-safe product name.
 
 Never copy values from `info.txt` into source files or documentation. The

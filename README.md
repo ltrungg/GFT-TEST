@@ -44,7 +44,8 @@ local run guide. See `design.md` for the route map and visual reference notes.
 
 1. Install Node.js 20 or newer.
 2. Copy `.env.example` to `.env` and set the PostgreSQL URLs. `GEMINI_API_KEY`
-   may remain blank when using the local fallback provider.
+   may remain blank when using the local fallback provider. The default live
+   model is `gemini-flash-latest`; override it with `GEMINI_MODEL` if needed.
 3. Install dependencies with `npm install`.
 4. Generate the Prisma client with `npx prisma generate`.
 5. For an empty development database, run

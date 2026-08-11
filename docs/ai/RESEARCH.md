@@ -56,18 +56,20 @@ Scope: Connected PostgreSQL database
 Finding:
 
 The connected PostgreSQL database is synchronized with
-`prisma/schema.prisma`. The current count query returned 4 users, 2 sessions,
-40 catalog skills, 10 jobs, 12 freelancer profiles, 120 matches, and 120
-roadmaps. The records are synthetic seed data and no real CV was inserted by
-the implementation.
+`prisma/schema.prisma`. The seed acceptance counts are 4 users, 40 catalog
+skills, 10 jobs, 12 freelancer profiles, 120 matches, and 120 roadmaps. Session
+rows are runtime state created by login smoke tests and are intentionally not
+part of the seed acceptance count. The records are synthetic seed data and no
+real CV was inserted by the implementation.
 
 Evidence:
 
 - `npx prisma db push --schema .\\prisma\\schema.prisma` reported that the
   database was already in sync and regenerated Prisma Client 6.19.3.
 - `npx prisma validate --schema .\\prisma\\schema.prisma` passed.
-- A Prisma count query against the configured database returned
-  `{"users":4,"sessions":2,"skills":40,"jobs":10,"freelancers":12,"matches":120,"roadmaps":120}`.
+- A Prisma count query against the configured database returned the seed
+  acceptance counts above after the smoke records were removed and the seed
+  was rerun.
 - `prisma/seed.ts`, `data/seed/it-jobs.json`, and
   `data/seed/it-freelancers.json` define the reproducible synthetic dataset.
 
@@ -81,6 +83,57 @@ Open questions:
 
 - Whether existing session rows should be expired or retained is Unknown; no
   cleanup was performed because user state is protected.
+
+### Finding: Runtime Smoke Tests Cover the Authenticated MVP Flow
+
+Status: Verified
+
+Date: 2026-08-11
+
+Scope: local production server on temporary port `3137`
+
+Finding:
+
+The live server returned a healthy `mvp-runtime` response. A customer session
+could list 10 seeded jobs, read 12 persisted matches, render match detail,
+recalculate matches, list 12 profiles without leaking `rawText`, and become
+unauthenticated after logout. A freelancer session could read exactly one
+linked profile and received HTTP 403 when posting a job. An admin session
+rendered the protected admin page.
+
+The live mutation paths also worked: `POST /api/jobs` returned a normalized job
+from Gemini, `POST /api/freelancers` returned a normalized profile after one
+transient provider retry, and `POST /api/matches/:matchId/roadmap` returned a
+four-item roadmap. Temporary job/profile/roadmap changes were restored by
+rerunning the idempotent seed; the temporary job was verified absent.
+
+Evidence:
+
+- `npm run start -- --port 3137` served the smoke requests without touching the
+  existing server on port 3000.
+- The customer smoke result was: 10 jobs, 12 matches, match detail HTTP 200,
+  recalculation `ok=true`, 12 profiles, `rawTextLeaked=false`, logout followed
+  by `/api/auth/me` returning no user.
+- The freelancer/admin result was: one profile, job POST HTTP 403, and admin
+  page HTTP 200.
+- Live Gemini job creation returned a profile with six detected skills.
+- Live profile creation returned HTTP 201 with five skills after the first
+  provider attempt returned HTTP 503 `UNAVAILABLE`; the bounded retry passed.
+- Live roadmap generation returned HTTP 200 with four items.
+- `npm run db:seed` restored 10 jobs, 12 profiles, 120 matches, and 120
+  roadmaps after the mutation checks.
+
+Implications:
+
+The six requested areas have direct runtime evidence in addition to unit,
+Prisma, and build checks. Live Gemini remains an external dependency and can
+temporarily return 503; the API exposes that failure rather than corrupting
+the database.
+
+Open questions:
+
+- Whether provider retry/backoff should be implemented in the application
+  rather than handled manually by an operator remains Proposed.
 
 ### Finding: AI Output Is Kept Behind a Validated Provider Boundary
 
@@ -98,6 +151,10 @@ against the job, freelancer, and roadmap Zod contracts. A configured provider
 failure is surfaced to the caller; an invalid response is not accepted as a
 valid domain object.
 
+The default Gemini model is `gemini-flash-latest`. The previous default,
+`gemini-2.5-flash`, returned HTTP 404 for the configured key with a message that
+the model was no longer available to new users.
+
 Evidence:
 
 - `src/lib/ai/provider.ts` selects the provider from the server-side environment
@@ -108,6 +165,8 @@ Evidence:
 - `src/lib/ai/contracts.ts` defines the validation schemas used by the service.
 - `src/lib/ai/fallback-provider.test.ts` verifies fallback extraction and
   roadmap shape.
+- A direct Gemini `generateContent` probe using the local key returned HTTP 200
+  for `gemini-flash-latest`; the key value and response text were not printed.
 
 Implications:
 

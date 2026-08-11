@@ -18,7 +18,7 @@ export class GeminiProvider implements AiProvider {
   private readonly ai: GoogleGenAI;
   private readonly model: string;
 
-  constructor(apiKey: string, model = process.env.GEMINI_MODEL ?? "gemini-2.5-flash") {
+  constructor(apiKey: string, model = process.env.GEMINI_MODEL?.trim() || "gemini-flash-latest") {
     this.ai = new GoogleGenAI({ apiKey });
     this.model = model;
   }

@@ -43,9 +43,10 @@ Job + profiles -> deterministic matcher -> Prisma Match
 Match gaps -> provider roadmap -> Zod Roadmap JSON -> Prisma Roadmap
 ```
 
-The provider uses Gemini only when `GEMINI_API_KEY` is configured. Otherwise it
-uses the deterministic fallback provider. The language model never owns the
-numeric score, matched skills, missing skills, or score explanation.
+The provider uses Gemini only when `GEMINI_API_KEY` is configured, with
+`gemini-flash-latest` as the default model and `GEMINI_MODEL` as an override.
+Otherwise it uses the deterministic fallback provider. The language model never
+owns the numeric score, matched skills, missing skills, or score explanation.
 
 ## Current boundaries
 

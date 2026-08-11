@@ -5,7 +5,8 @@ current or pending work here; move completed work to `AI_SESSION.md`.
 
 ## Current Priority
 
-- Keep the focused FitLance Track A MVP reliable through the GFT test window.
+- Keep the focused FitLance Track A MVP reliable through the GFT test window;
+  the core implementation and live smoke audit are complete.
 - The current working tree contains the implementation for the complete demo
   path: authenticated job input, validated normalization, PDF/text profile
   parsing, deterministic matching, skill gaps, and roadmap persistence.
@@ -26,6 +27,7 @@ current or pending work here; move completed work to `AI_SESSION.md`.
 3. The code-based matcher calculates score, matched skills, missing skills,
    breakdown, and reasons.
 4. Gemini can generate structured extraction and roadmaps when configured;
+   the default `gemini-flash-latest` model was verified with the configured key;
    the deterministic fallback keeps local tests usable without a key.
 5. A roadmap can be generated from a persisted match and saved in Prisma.
 6. Login/logout and role guards cover customer, freelancer, and admin flows.
@@ -38,6 +40,8 @@ current or pending work here; move completed work to `AI_SESSION.md`.
 - No credential value is committed, logged, or placed in client-side code.
 - README, run guide, architecture, design notes, and this handoff describe the
   same current implementation.
+- Live smoke checks cover login/logout, ownership, role denial, job/profile
+  normalization, persisted matches, and roadmap generation.
 
 ## Known Risks and Pending Work
 
@@ -47,6 +51,9 @@ current or pending work here; move completed work to `AI_SESSION.md`.
 - Auth/API rate limiting, CSRF review, registration, and password reset are
   not implemented.
 - Gemini retry/backoff and provider observability are minimal.
+- Gemini can transiently return HTTP 503 under provider load; the current
+  implementation surfaces this error and the smoke audit used one bounded
+  retry.
 - Prisma `db push` is not a substitute for reviewed production migrations.
 - Seed demo passwords are synthetic and must be replaced or disabled for any
   deployed environment.

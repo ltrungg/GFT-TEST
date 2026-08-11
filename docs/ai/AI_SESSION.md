@@ -4,6 +4,80 @@ This file records completed work and durable session context in reverse
 chronological order. It is not a substitute for Git history; focus on intent,
 decisions, verification, failures, and handoff value.
 
+## 2026-08-11T22:57:16+07:00 - Audit and Repair the Full MVP Goal
+
+### Goal
+
+Audit the six original requirements against the actual runtime, find any gap
+that previous completion claims did not prove, repair it, and revalidate the
+database, auth/RBAC, AI, MVP mutation paths, synthetic IT data, and tests.
+
+### Work Completed
+
+- Read the repository protocol and all seven memory documents before the audit.
+- Found that the configured Gemini key made job creation fail because the
+  default `gemini-2.5-flash` model returned HTTP 404 for new users.
+- Changed `src/lib/ai/gemini-provider.ts` to default to
+  `gemini-flash-latest`, while retaining the `GEMINI_MODEL` override.
+- Added `GEMINI_MODEL` to `.env.example` and documented the current model in
+  the README, run guide, architecture, and research handoff.
+- Ran direct model discovery without printing the API key; a minimal
+  `gemini-flash-latest` generation probe returned HTTP 200.
+- Ran a local production-server smoke audit on temporary port `3137` without
+  closing or changing the existing server on port `3000`.
+- Verified customer login/logout, customer data visibility, match detail,
+  match recalculation, freelancer profile scoping, freelancer job denial, and
+  admin access.
+- Verified live `POST /api/jobs` (normalized job), `POST /api/freelancers`
+  (normalized profile after one transient 503 retry), and
+  `POST /api/matches/:matchId/roadmap` (four roadmap items).
+- Removed the exact temporary job after verifying its id/title, and reran the
+  idempotent seed to restore the synthetic profile and roadmap records.
+
+### Verification
+
+- `npm run typecheck`: passed.
+- `npm run test`: passed; 4 test files and 6 tests.
+- `npm run build`: passed; all UI/API routes generated.
+- `npx prisma db push --schema .\\prisma\\schema.prisma`: previously passed;
+  current seed and count verification remained in sync.
+- Live API smoke: health `mvp-runtime`, customer jobs `10`, matches `12`,
+  match detail HTTP 200, recalculate `ok=true`, customer profiles `12` with
+  no raw CV leak, logout invalidated the session, freelancer job POST HTTP
+  403, freelancer profiles `1`, admin page HTTP 200.
+- Live Gemini probe and successful mutation outputs were checked without
+  printing the key or response secrets.
+- `npm run db:seed`: passed after smoke cleanup; restored 10 jobs, 12 profiles,
+  120 matches, and 120 roadmaps. The temporary job no longer exists.
+
+### Failures and Handling
+
+- The first `next start` HTTP cookie smoke attempt could not carry a `Secure`
+  cookie over plain HTTP; the test was rerun with an explicit test cookie
+  header, preserving production cookie behavior.
+- The first profile AI request returned HTTP 503 `UNAVAILABLE`; one bounded
+  retry returned HTTP 201. No failed provider request was persisted.
+- The first background-process smoke script was rejected before execution by
+  the shell policy; no process or database mutation resulted from that attempt.
+
+### Risks and Remaining Work
+
+- Credentials originating in `info.txt` remain exposed and need rotation before
+  production use.
+- Raw CV retention/deletion, rate limiting, CSRF review, registration,
+  password reset, provider retry/backoff, and reviewed production migrations
+  remain pending.
+- Runtime smoke created session rows; they were not deleted to preserve user
+  state. Session cleanup policy remains Unknown.
+- No process, terminal, tab, or external analysis session remains open from the
+  smoke audit; the existing port-3000 process was preserved.
+
+### Exact Next Action
+
+Run the final diff/secret checks, commit the Gemini model repair and updated
+handoff, push `main`, verify the remote tip and clean worktree, then mark the
+six-part goal complete.
+
 ## 2026-08-11T22:15:36+07:00 - Publish FitLance MVP and Close Handoff
 
 ### Goal
