@@ -37,9 +37,10 @@ entry before relying on it when files may have moved or been regenerated.
 ## External Locations
 
 - GitHub remote: `https://github.com/ltrungg/GFT-TEST.git`.
-  Status: Verified and configured as `origin`; `origin/main` points to
-  `6b686e52f041e48d6741ae296391fa78d86b3000`. The implementation is in its
-  parent commit `45980f4a44eea3465bbb15d1d9eaa08343a70971`.
+  Status: Verified and configured as `origin`; the implementation and handoff
+  commits are published on `origin/main`. Run
+  `git ls-remote origin refs/heads/main` to resolve the current tip because
+  this value changes whenever the repository is updated.
 - Supabase-hosted PostgreSQL configured through local `.env`.
   Status: Verified by `npx prisma db push` and a Prisma count query; secret
   values are intentionally not recorded here.

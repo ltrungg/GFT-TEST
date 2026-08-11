@@ -29,8 +29,9 @@ final workspace state.
 
 ### Verification
 
-- `git ls-remote origin refs/heads/main`: returned
-  `6b686e52f041e48d6741ae296391fa78d86b3000` after the final handoff push.
+- `git ls-remote origin refs/heads/main`: verified the published `main` tip
+  after the final handoff push. The exact tip is intentionally resolved by the
+  command at session close because this document is itself versioned.
 - `git status --short --branch`: clean `main...origin/main`.
 - `git ls-files` confirmed `.env` and `info.txt` are not tracked; `git
   check-ignore -v` confirmed both remain ignored.

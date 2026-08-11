@@ -13,9 +13,9 @@ current or pending work here; move completed work to `AI_SESSION.md`.
   present. The user-authorized database command was
   `npx prisma db push --schema .\\prisma\\schema.prisma`.
 - Git is on branch `main` with remote
-  `https://github.com/ltrungg/GFT-TEST.git`. Commit `45980f4` contains the
-  implementation and `6b686e5` contains the final handoff update; both are
-  published to `origin/main`, with the worktree clean at the final checkpoint.
+  `https://github.com/ltrungg/GFT-TEST.git`. The implementation and final
+  handoff updates are published to `origin/main`; verify the current tip with
+  `git ls-remote origin refs/heads/main` at the start of a later session.
 - The test window ends at `2026-08-15T23:59:00+07:00`.
 
 ## Verified MVP Scope
@@ -53,8 +53,8 @@ current or pending work here; move completed work to `AI_SESSION.md`.
 
 ## Next-Session Handoff
 
-1. Verify the published tip `6b686e5` and the clean `main` worktree before new
-   feature work.
+1. Verify the published `main` tip and the clean worktree before new feature
+   work.
 2. Rotate database and Gemini credentials and remove their exposure from any
    deployment configuration.
 3. Add raw CV retention/deletion, request rate limiting, CSRF protections, and
