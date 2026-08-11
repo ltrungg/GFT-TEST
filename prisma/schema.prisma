@@ -1,0 +1,53 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Job {
+  id              String   @id @default(cuid())
+  title           String
+  rawDescription  String
+  normalizedData  Json?
+  matches         Match[]
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model FreelancerProfile {
+  id             String   @id @default(cuid())
+  displayName    String
+  sourceFileName String?
+  rawText        String?
+  normalizedData Json?
+  matches        Match[]
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model Match {
+  id           String             @id @default(cuid())
+  jobId        String
+  freelancerId String
+  score        Int
+  resultData   Json
+  job          Job                @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  freelancer   FreelancerProfile  @relation(fields: [freelancerId], references: [id], onDelete: Cascade)
+  roadmap      Roadmap?
+  createdAt    DateTime           @default(now())
+
+  @@unique([jobId, freelancerId])
+  @@index([score])
+}
+
+model Roadmap {
+  id        String   @id @default(cuid())
+  matchId   String   @unique
+  data      Json
+  match     Match    @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+}

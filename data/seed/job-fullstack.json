@@ -1,0 +1,20 @@
+{
+  "id": "job-demo-fullstack",
+  "title": "Fullstack Developer for a booking dashboard",
+  "summary": "Build and maintain a responsive booking dashboard for a small service business.",
+  "responsibilities": [
+    "Implement frontend workflows and reusable UI components.",
+    "Build REST APIs and connect them to PostgreSQL.",
+    "Write tests and document deployment steps."
+  ],
+  "domain": "SaaS",
+  "skills": [
+    { "name": "React", "required": true, "minLevel": "intermediate" },
+    { "name": "TypeScript", "required": true, "minLevel": "intermediate" },
+    { "name": "Node.js", "required": true, "minLevel": "intermediate" },
+    { "name": "PostgreSQL", "required": true, "minLevel": "beginner" },
+    { "name": "Automated testing", "required": false, "minLevel": "beginner" }
+  ],
+  "experienceLevel": "mid",
+  "missingInformation": ["Expected weekly availability"]
+}

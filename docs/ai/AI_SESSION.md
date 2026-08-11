@@ -1,0 +1,356 @@
+# AI Session Log
+
+This file records completed work and durable session context in reverse
+chronological order. It is not a substitute for Git history; focus on intent,
+decisions, verification, failures, and handoff value.
+
+## 2026-08-11T20:55:24+07:00 - Implement Design Routes, Push DB Schema, and Prepare Release
+
+### Goal
+
+Use the supplied GitHub remote and database authorization, inspect the live
+preview and canonical design specification, implement the FitLance UI route
+samples, and prepare a safe initial release.
+
+### Work Completed
+
+- Read `docs/DESIGN.txt` after discovering it was the canonical design file;
+  it specifies the five primary screens plus ranking and match-detail routes.
+- Inspected the supplied Lovable preview and confirmed the navigation, visual
+  direction, and five routes shown in the screenshot.
+- Implemented shared FitLance navigation/footer, landing page, jobs list,
+  create-job analyzer state, freelancers list, create-profile analyzer state,
+  how-it-works page, ranked matches page, and match-detail roadmap page.
+- Added responsive SaaS/HR-Tech visual tokens, score rings, chips, meters,
+  loading steps, empty analysis states, warning states, and reusable cards.
+- Updated the deterministic matcher to the seven design weights: required
+  skills 40%, preferred skills 10%, experience 15%, domain 15%, projects 10%,
+  profile completeness 5%, and other requirements 5%.
+- Added two more synthetic freelancer records so the demo has 3 jobs and 5
+  profiles as specified.
+- Ran `npx prisma db push` with the authorized `.env`; the database schema is
+  now synchronized.
+- Ran `npm run db:seed`; synthetic Job and FreelancerProfile records were
+  upserted.
+- Configured `origin` as `https://github.com/ltrungg/GFT-TEST.git` and verified
+  the remote had no branch refs before the initial push.
+
+### Verification
+
+- `npm run typecheck`: passed.
+- `npm run test`: passed; 1 file and 2 tests.
+- `npm run build`: passed with all eight UI pages plus `/api/health`; the final
+  build has no CSS autoprefixer warning.
+- `npx prisma db push --schema .\\prisma\\schema.prisma`: passed.
+- `npx prisma db pull --print --schema .\\prisma\\schema.prisma`: returned
+  `Job`, `FreelancerProfile`, `Match`, and `Roadmap` models.
+- `npm run db:seed`: passed.
+- No `.env`, `info.txt`, CV, or credential value is staged.
+
+### Remaining Work
+
+- Commit and push the staged implementation to `origin/main`.
+- Replace mock analyzer states with server-side Gemini/PDF/API operations.
+- Rotate the credentials that originated in `info.txt` before production use.
+- Local HTTP smoke testing remains unavailable because the PowerShell policy
+  rejects temporary background-process commands.
+
+## 2026-08-11T19:37:40+07:00 - Initialize Git and Configure Local Environment
+
+### Goal
+
+Initialize Git for FitLance, configure the ignored local environment from the
+provided configuration notes without exposing values, and verify database
+connectivity without mutating the database.
+
+### Work Completed
+
+- Created `.env` with `DATABASE_URL`, `DIRECT_URL`, `GEMINI_API_KEY`, and
+  `NEXT_PUBLIC_APP_NAME` without printing credential values.
+- Ran `git init -b main` at the current workspace root.
+- Confirmed `.env`, `info.txt`, `node_modules`, and `.next` are ignored.
+- Confirmed the configured database accepts a read-only `SELECT 1` query.
+
+### Verification
+
+- `.env` contains all four expected variable names; values were not emitted.
+- The first secret-safe write attempt produced only the `DATABASE_URL` line;
+  redacted field validation caught it, and the file was rewritten with all four
+  expected variables without printing any value.
+- `git status --short --branch` reports an empty initial `main` history with
+  application files uncommitted; `.env` is absent from the status output.
+- `npx prisma db execute --schema .\\prisma\\schema.prisma --stdin` with
+  `SELECT 1;` returned `Script executed successfully.`
+- `npx prisma db pull --print --schema .\\prisma\\schema.prisma` returned
+  `P4001` because the database is empty.
+- No `prisma db push`, migration, Gemini request, remote configuration, commit,
+  or push was performed.
+
+### Risks and Blockers
+
+- The credentials originated in `info.txt`, which must be treated as exposed
+  and rotated before production use.
+- The database schema is not applied. Applying it requires explicit approval
+  for the external mutation.
+- The GitHub URL recorded in `info.txt` remains unverified; no remote exists.
+
+### Exact Next Action
+
+Ask whether to run `npx prisma db push` against the empty database, then verify
+the resulting tables before implementing persistence APIs.
+
+## 2026-08-11T19:24:24+07:00 - Initialize FitLance Architecture
+
+### Goal
+
+Adopt the name FitLance and convert the Track A proposal into a runnable
+application architecture baseline without using exposed credentials.
+
+### Work Completed
+
+- Created the `fitlance` package manifest and installed dependencies.
+- Added Next.js/TypeScript configuration, `.gitignore`, `.env.example`,
+  `README.md`, `LICENSE`, and the FitLance run guide.
+- Added `docs/ARCHITECTURE.md` with current boundaries and planned API shape.
+- Added domain types for jobs, freelancers, matching, roadmaps, and shared
+  skill/experience concepts.
+- Added Zod AI contracts and an `AiProvider` interface without making provider
+  calls.
+- Added a deterministic matching engine with aliases, score weights, reasons,
+  and two unit tests.
+- Added Prisma models for jobs, freelancer profiles, matches, and roadmaps,
+  plus synthetic JSON fixtures and a seed script.
+- Added a FitLance web shell and `GET /api/health` route.
+- Updated project-memory documents to distinguish the implemented scaffold
+  from remaining proposed work.
+
+### Decisions
+
+- Use `fitlance` as the package/project name and `FitLance` as the product name.
+- Use Next.js/TypeScript for the web shell, Prisma/PostgreSQL for the planned
+  persistence boundary, Gemini behind a server-side adapter, and Zod for
+  structured output validation.
+- Keep the numeric score and explanations in code; AI is limited to extraction
+  and roadmap drafting.
+- Use synthetic fixtures rather than copying a real CV into the repository.
+
+### Verification
+
+- `npm install --no-audit --no-fund`: passed; 251 packages installed. npm
+  reported a deprecated `node-domexception` warning.
+- `npm run typecheck`: passed.
+- `npm run test`: passed; 1 file and 2 tests.
+- `npx prisma validate` with placeholder local URLs: passed.
+- `npx prisma generate`: passed; Prisma Client 6.19.3 generated.
+- `npm run build`: passed; Next.js 15.5.23 generated the web shell and health
+  route.
+- HTTP smoke test was attempted but the PowerShell policy rejected both
+  temporary background-process approaches before they ran. No process was
+  left running and no HTTP result is claimed.
+- No database migration, Gemini call, remote push, or Git initialization was
+  performed.
+
+### Files Changed
+
+- `.env.example`
+- `.gitignore`
+- `README.md`
+- `LICENSE`
+- `HUONGDAN.md`
+- `package.json`
+- `package-lock.json`
+- `tsconfig.json`
+- `next-env.d.ts`
+- `next.config.mjs`
+- `vitest.config.ts`
+- `src/`
+- `prisma/`
+- `data/seed/`
+- `docs/ARCHITECTURE.md`
+- `docs/ai/IMPORTANT.md`
+- `docs/ai/DIRECTIVES.md`
+- `docs/ai/RESEARCH.md`
+- `docs/ai/AI_SESSION.md`
+- `docs/ai/ARCHITECTURE.md`
+- `docs/ai/DATA_LOCATIONS.md`
+
+### Remaining Work
+
+- Rotate credentials, verify the Git root/remote, implement AI and PDF
+  adapters, add the HTTP operations, connect Prisma, and complete the demo UI.
+
+## 2026-08-11T19:01:44+07:00 - Read GFT Test Brief and Plan Track A MVP
+
+### Goal
+
+Read the repository protocol and current GFT test materials, reconcile them
+with the actual workspace, and leave a step-by-step implementation handoff.
+
+### Work Completed
+
+- Read `AGENTS.md`, `RULES.md`, `IMPORTANT.md`, and the remaining five files in
+  `docs/ai/` before making project decisions.
+- Read `ĐỀ BÀI.txt`, `AI PIPELINE.txt`, `info.txt` with credential values
+  redacted, and the empty `HUONGDAN.md`.
+- Verified that the current brief contains Track A: an AI-assisted freelance
+  job matching platform with normalized job/CV data, explainable matching,
+  skill gaps, and a development roadmap.
+- Verified the current workspace has no `.git`, no application source or
+  package manifest, and no `README.md` or `LICENSE`.
+- Updated `DIRECTIVES.md`, `RESEARCH.md`, `ARCHITECTURE.md`,
+  `DATA_LOCATIONS.md`, and `IMPORTANT.md` to preserve the verified baseline
+  and proposed handoff.
+
+### Decisions
+
+- Start with one complete MVP path: job input -> Job JSON, PDF CV ->
+  Freelancer JSON, deterministic match result, and roadmap.
+- Keep score, matched skills, gaps, and explanations in code; use Gemini for
+  extraction and roadmap generation with strict schema validation.
+- Defer authentication, messaging, payments, crawling, and vector search until
+  the core path is stable.
+- Treat the credential material in `info.txt` as exposed and require rotation
+  before any database or Gemini call.
+
+### Verification
+
+- `Get-ChildItem -Force` confirmed the root contains the brief, pipeline,
+  protocol files, and no runtime project files.
+- `Test-Path` confirmed `.git`, `README.md`, and `LICENSE` are absent at the
+  current root and its checked parent directories.
+- `git status --short --branch` and `git remote -v` failed with “not a git
+  repository”; no Git mutation was attempted.
+- No application tests were run because no application exists yet.
+
+### Files Changed
+
+- `docs/ai/DIRECTIVES.md`
+- `docs/ai/AI_SESSION.md`
+- `docs/ai/RESEARCH.md`
+- `docs/ai/ARCHITECTURE.md`
+- `docs/ai/DATA_LOCATIONS.md`
+- `docs/ai/IMPORTANT.md`
+
+### Remaining Work
+
+- Secure credentials, establish the real Git root, scaffold the application,
+  and implement the MVP according to `DIRECTIVES.md`.
+
+## 2026-07-28T20:50:25+07:00 - Prepare the Public GitHub Repository
+
+### Goal
+
+Clone the public GitHub repository, add the complete agent-memory protocol, and
+replace the minimal README with documentation that new users can understand.
+
+### Work Completed
+
+- Cloned `https://github.com/ltrungg/AI_-Agent_Memory_Protocol.git` without
+  modifying its existing `main` branch history.
+- Preserved the repository's MIT License.
+- Added `AGENTS.md` and all seven project-memory documents.
+- Replaced the two-line README with a public guide covering the problem,
+  document roles, workflow, installation, checkpoints, design principles, and
+  license.
+- Added verified Codex behavior and documentation links to `RESEARCH.md`.
+- Updated the architecture and location records for the documentation-only
+  repository.
+
+### Decisions
+
+- Keep the protocol broadly useful for AI coding agents while documenting that
+  Codex natively supports `AGENTS.md`.
+- Use filesystem documentation as the durable source of project state instead
+  of relying on chat history.
+- Preserve the existing remote and license rather than recreating repository
+  history.
+
+### Verification
+
+- At `2026-07-28T20:53:34+07:00`, confirmed that `README.md`, `LICENSE`,
+  `AGENTS.md`, and all seven project-memory documents exist.
+- Confirmed that all local Markdown links resolve to existing repository files.
+- Confirmed that the Markdown files contain no trailing whitespace and remain
+  ASCII-only.
+- `git diff --check` passed. The existing remote still points to
+  `https://github.com/ltrungg/AI_-Agent_Memory_Protocol.git`, and `main` remains
+  based on the original GitHub commit.
+- No application tests apply because this repository is documentation-only.
+
+### Documentation Review
+
+- Reviewed all seven project-memory documents during session close.
+- Updated `DIRECTIVES.md` to record that no project task remains after the
+  approved publication action.
+- `RESEARCH.md`, `ARCHITECTURE.md`, `DATA_LOCATIONS.md`, `RULES.md`, and
+  `IMPORTANT.md` agree with the current repository state.
+
+### Publication Authorization
+
+- At the repository owner's request, the validated files are approved for a
+  direct commit and push to `origin/main`.
+
+### Remaining Work
+
+- No project work remains after the approved commit is published.
+
+## 2026-07-28T20:44:21+07:00 - Add Mid-Session Checkpoint Rule
+
+### Goal
+
+Require durable checkpoints during long or multi-task sessions instead of
+waiting until the end of the session to preserve working state.
+
+### Work Completed
+
+- Added a dedicated `Mid-Session Checkpoints` section to `AGENTS.md`.
+- Added durable checkpoint requirements to `RULES.md`.
+- Updated `DIRECTIVES.md` so future long sessions apply the checkpoint rule.
+- Required each checkpoint to preserve the current objective, completed work,
+  edited files, actual test results, protected tools and tabs, unresolved
+  problems, and the exact next action.
+
+### Decisions
+
+- Mid-session checkpoints are required after important phases in long or
+  multi-task sessions.
+- A checkpoint is also required before likely context compaction or a major
+  task switch when losing recent context could affect correctness.
+- Checkpoint state belongs in `AI_SESSION.md`; the actionable continuation
+  belongs in `DIRECTIVES.md`.
+
+### Verification
+
+- Confirmed that the checkpoint trigger and all seven required checkpoint
+  fields appear in `AGENTS.md` and are supported by `RULES.md`.
+
+### Remaining Work
+
+- None.
+
+## 2026-07-28T20:11:46+07:00 - Initialize Agent Memory Protocol
+
+### Goal
+
+Create a public, English-language operating rule that requires every AI work
+session to read project documentation at the beginning and reconcile it at the
+end.
+
+### Work Completed
+
+- Created the seven-document memory system.
+- Defined start-of-session, during-session, end-of-session, conflict-resolution,
+  and handoff requirements.
+- Standardized on seven documents because seven distinct roles were specified.
+
+### Decisions
+
+- `AI_SESSION.md` and `DIRECTIVES.md` must be updated after every work session.
+- The other five documents must be reviewed every session and updated whenever
+  their facts or constraints change.
+- Meaningless timestamp-only edits are prohibited.
+- Facts, inferences, proposals, and unknowns must remain distinguishable.
+
+### Remaining Work
+
+- None.

@@ -1,0 +1,981 @@
+# MÔ TẢ WEBSITE — AI TALENT MATCH
+
+## 1. Tổng quan sản phẩm
+
+AI Talent Match là một nền tảng kết nối khách hàng với freelancer, tập trung vào việc sử dụng AI để phân tích yêu cầu tuyển dụng, chuẩn hóa hồ sơ freelancer, tính toán mức độ phù hợp giữa công việc và ứng viên, giải thích lý do matching và đề xuất lộ trình phát triển kỹ năng cho freelancer.
+
+Mục tiêu của sản phẩm không phải xây dựng một marketplace hoàn chỉnh như Upwork, mà là tạo một MVP thể hiện rõ khả năng ứng dụng AI vào bài toán tuyển dụng và matching freelancer.
+
+Website cần có giao diện hiện đại, chuyên nghiệp, sạch sẽ, dễ sử dụng và phù hợp với một sản phẩm SaaS/HR Tech.
+
+---
+
+# 2. Đối tượng sử dụng
+
+Website có hai nhóm người dùng chính.
+
+## Client
+
+Là khách hàng hoặc doanh nghiệp cần tìm freelancer.
+
+Client có thể:
+
+* Tạo một công việc mới.
+* Nhập Job Description tự do.
+* Sử dụng AI để phân tích Job Description.
+* Xem các kỹ năng bắt buộc và kỹ năng ưu tiên được AI phát hiện.
+* Xem những thông tin còn thiếu trong Job Description.
+* Tìm các freelancer phù hợp.
+* Xem Match Score của từng freelancer.
+* Xem giải thích vì sao freelancer phù hợp hoặc chưa phù hợp.
+
+## Freelancer
+
+Là người đang tìm kiếm công việc freelance.
+
+Freelancer có thể:
+
+* Upload CV PDF.
+* Hoặc nhập thông tin hồ sơ dạng text.
+* Cho AI phân tích CV.
+* Xem hồ sơ đã được chuẩn hóa.
+* Xem kỹ năng, kinh nghiệm, lĩnh vực và dự án mà AI nhận diện được.
+* So sánh hồ sơ với một công việc.
+* Xem Match Score.
+* Xem những kỹ năng còn thiếu.
+* Nhận lộ trình học tập và phát triển kỹ năng từ AI.
+
+---
+
+# 3. Giá trị cốt lõi của sản phẩm
+
+Website cần thể hiện rõ 4 tính năng AI chính.
+
+## AI Job Analyzer
+
+AI nhận một Job Description không có cấu trúc và chuyển nó thành dữ liệu có cấu trúc.
+
+Ví dụ input:
+
+"Tôi cần một developer làm website ecommerce, biết React, API và database. Khoảng 2 năm kinh nghiệm."
+
+AI cần phân tích thành:
+
+* Job Title
+* Required Skills
+* Preferred Skills
+* Experience Requirement
+* Domain
+* Seniority
+* Missing Information
+
+AI cũng cần phát hiện những thông tin chưa rõ như:
+
+* Budget chưa có.
+* Deadline chưa có.
+* Backend framework chưa xác định.
+* Không rõ freelancer làm frontend hay full-stack.
+
+---
+
+## AI Freelancer Profile Parser
+
+Freelancer có thể upload CV PDF hoặc nhập profile dạng text.
+
+AI chuyển dữ liệu đó thành một cấu trúc thống nhất như:
+
+* Name
+* Professional Title
+* Skills
+* Years of Experience
+* Domains
+* Projects
+* Education
+* Languages
+* Profile Completeness
+* Missing Information
+
+AI không được tự bịa thêm kỹ năng hoặc kinh nghiệm không xuất hiện trong CV.
+
+---
+
+## AI Matching Engine
+
+Hệ thống so sánh Job với Freelancer và tạo Match Score từ 0 đến 100.
+
+Match Score KHÔNG được để LLM tự nghĩ ra.
+
+Score phải được tính bằng code dựa trên các tiêu chí cụ thể.
+
+Ví dụ:
+
+* Required Skills: 40%
+* Preferred Skills: 10%
+* Experience: 15%
+* Domain Experience: 15%
+* Relevant Projects: 10%
+* Profile Completeness: 5%
+* Other Requirements: 5%
+
+Sau khi hệ thống tính score, AI có thể tạo phần giải thích bằng ngôn ngữ tự nhiên.
+
+Ví dụ:
+
+Match Score: 84%
+
+Why this freelancer matches:
+
+* Có 4/5 required skills.
+* Có 2.5 năm kinh nghiệm trong khi công việc yêu cầu 2 năm.
+* Đã từng làm dự án E-commerce.
+* Có kinh nghiệm React và Next.js.
+
+Missing Skills:
+
+* PostgreSQL.
+* Docker.
+* AWS.
+
+---
+
+## AI Skill Gap & Development Roadmap
+
+Nếu freelancer có Match Score chưa cao, hệ thống cần xác định những kỹ năng còn thiếu và sử dụng AI tạo một lộ trình phát triển.
+
+Ví dụ:
+
+Current Match Score: 58%
+
+Missing Skills:
+
+* PostgreSQL
+* Backend API
+* Docker
+* AWS
+
+AI tạo roadmap:
+
+Week 1 — PostgreSQL Fundamentals
+
+* Tables
+* Relationships
+* JOIN
+* Index
+* Basic optimization
+
+Mini project:
+Thiết kế database cho website e-commerce.
+
+Week 2 — REST API
+
+* CRUD
+* Authentication
+* API Design
+* Error Handling
+
+Week 3 — Docker
+
+* Dockerfile
+* Images
+* Containers
+* docker-compose
+
+Week 4 — Deployment
+
+* AWS EC2
+* Environment Variables
+* Basic CI/CD
+
+Website có thể hiển thị:
+
+Current skill coverage: 58%
+
+Projected skill coverage after roadmap: khoảng 80%
+
+Không được sử dụng từ ngữ đảm bảo rằng freelancer chắc chắn sẽ đạt 80%.
+
+---
+
+# 4. Các trang cần xây dựng
+
+Website MVP gồm 5 màn hình chính.
+
+---
+
+# PAGE 1 — LANDING PAGE
+
+Route:
+
+/
+
+Mục tiêu:
+
+Giới thiệu sản phẩm và USP trong vài giây đầu tiên.
+
+Hero section:
+
+Headline:
+
+"Find the right freelancer with AI."
+
+Subheadline:
+
+"Analyze jobs, understand freelancer profiles and discover the best match with explainable AI."
+
+Hai CTA chính:
+
+"Post a Job"
+
+"Create Freelancer Profile"
+
+Landing page có thể có section giới thiệu 4 tính năng:
+
+AI Job Analysis
+
+Turn unclear job descriptions into structured requirements.
+
+AI Profile Analysis
+
+Transform CVs into comparable freelancer profiles.
+
+Explainable Matching
+
+Understand not only who matches, but why.
+
+Skill Development
+
+Discover missing skills and personalized development roadmaps.
+
+Có thể thêm một mockup Match Score trong Hero để làm giao diện hấp dẫn hơn.
+
+Không cần tạo một landing page quá dài.
+
+---
+
+# PAGE 2 — CREATE JOB / AI JOB ANALYZER
+
+Route:
+
+/jobs/create
+
+Đây là một trong những màn hình quan trọng nhất.
+
+Layout desktop nên chia thành 2 vùng.
+
+Bên trái:
+
+Create Job Form.
+
+Các field:
+
+* Job Title
+* Job Description
+* Budget — optional
+* Deadline — optional
+* Minimum Experience — optional
+
+CTA:
+
+"Analyze with AI"
+
+Bên phải:
+
+AI Analysis Panel.
+
+Sau khi AI xử lý Job Description, hiển thị:
+
+Job Title
+
+Domain
+
+Seniority
+
+Required Skills
+
+Preferred Skills
+
+Experience Requirement
+
+Missing Information
+
+Ví dụ:
+
+Required Skills
+
+React
+JavaScript
+REST API
+Database
+
+Preferred Skills
+
+Next.js
+PostgreSQL
+
+Experience
+
+2+ years
+
+Domain
+
+E-commerce
+
+Missing Information
+
+Budget not specified
+Deadline not specified
+Backend technology unclear
+
+Cho phép user chỉnh sửa các dữ liệu AI đã phân tích trước khi lưu.
+
+CTA cuối:
+
+"Save Job"
+
+"Find Matching Freelancers"
+
+---
+
+# PAGE 3 — CREATE FREELANCER PROFILE / AI CV ANALYZER
+
+Route:
+
+/freelancers/create
+
+Layout có thể chia làm 2 cột.
+
+Bên trái:
+
+Upload Profile.
+
+Có khu vực drag-and-drop:
+
+"Upload your CV"
+
+PDF only.
+
+Ngoài ra có tab:
+
+"Paste profile text"
+
+Có thể hiển thị Portfolio URL nhưng chưa cần implement chức năng crawl portfolio trong MVP.
+
+CTA:
+
+"Analyze Profile with AI"
+
+Bên phải:
+
+AI Profile Analysis.
+
+Sau khi xử lý CV, hiển thị:
+
+Name
+
+Professional Title
+
+Experience
+
+Skills
+
+Domains
+
+Projects
+
+Education
+
+Languages
+
+Profile Completeness
+
+Missing Information
+
+Ví dụ:
+
+Nguyen Minh Anh
+
+Frontend Developer
+
+2.5 years experience
+
+Skills:
+
+React
+Next.js
+JavaScript
+TypeScript
+Tailwind CSS
+
+Domain:
+
+E-commerce
+SaaS
+
+Projects:
+
+Online Store
+React • Next.js • Stripe
+
+Admin Dashboard
+React • REST API
+
+AI Profile Insights:
+
+Strong areas:
+
+Frontend Development
+React Ecosystem
+E-commerce
+
+Missing information:
+
+English proficiency
+Deployment experience
+
+CTA:
+
+"Save Profile"
+
+"Match Against Job"
+
+---
+
+# PAGE 4 — FREELANCER MATCHING / RANKING
+
+Route:
+
+/jobs/[jobId]/matches
+
+Đây là màn hình quan trọng nhất của website.
+
+Phần trên:
+
+Hiển thị job đang được tuyển.
+
+Ví dụ:
+
+React E-commerce Developer
+
+Required Skills:
+
+React
+JavaScript
+REST API
+PostgreSQL
+
+Experience:
+
+2+ years
+
+Bên dưới là danh sách freelancer được xếp hạng từ Match Score cao xuống thấp.
+
+Ví dụ card:
+
+#1 Nguyen Minh Anh
+
+Frontend Developer
+
+91% Match
+
+Strong Match
+
+React
+Next.js
+TypeScript
+E-commerce
+
+5/5 required skills matched.
+
+2.5 years experience.
+
+Button:
+
+"View Match Details"
+
+Card tiếp theo:
+
+#2 Tran Quang Huy
+
+78% Match
+
+Good Match
+
+React
+Node.js
+PostgreSQL
+
+4/5 required skills matched.
+
+Missing Next.js.
+
+Button:
+
+"View Match Details"
+
+Match Score nên được thể hiện bằng:
+
+* Circular progress.
+* Progress bar.
+* Badge.
+* Percentage.
+
+Có thể phân loại:
+
+85–100:
+Excellent Match
+
+70–84:
+Good Match
+
+50–69:
+Potential Match
+
+0–49:
+Low Match
+
+Có Sort:
+
+Highest Match
+
+Có thể có filter:
+
+Minimum Match Score
+
+Experience
+
+Skills
+
+Nhưng filter là tính năng phụ, không bắt buộc cho MVP.
+
+---
+
+# PAGE 5 — MATCH DETAIL + AI ROADMAP
+
+Route:
+
+/matches/[matchId]
+
+Trang này giải thích chi tiết vì sao freelancer được score như vậy.
+
+Phần đầu:
+
+Freelancer profile summary.
+
+Ví dụ:
+
+Nguyen Minh Anh
+
+Frontend Developer
+
+2.5 years experience
+
+Match Score:
+
+84%
+
+Strong Match
+
+---
+
+## Score Breakdown
+
+Hiển thị từng thành phần.
+
+Required Skills
+
+36 / 40
+
+Preferred Skills
+
+7 / 10
+
+Experience
+
+13 / 15
+
+Domain
+
+15 / 15
+
+Projects
+
+8 / 10
+
+Profile Completeness
+
+5 / 5
+
+Có progress bar cho từng thành phần.
+
+---
+
+## Why This Freelancer Matches
+
+AI tạo explanation.
+
+Ví dụ:
+
+* Freelancer có 4/5 kỹ năng bắt buộc.
+* Kinh nghiệm 2.5 năm vượt yêu cầu 2 năm.
+* Có kinh nghiệm trực tiếp với E-commerce.
+* React và Next.js xuất hiện trong nhiều dự án.
+
+---
+
+## Missing Skills
+
+Hiển thị dạng badge hoặc warning item.
+
+PostgreSQL
+
+Docker
+
+AWS
+
+---
+
+## AI Skill Gap Analysis
+
+AI giải thích skill gap.
+
+Ví dụ:
+
+"The freelancer has strong frontend capabilities but currently lacks evidence of backend database and deployment experience required by this role."
+
+---
+
+## Personalized Development Roadmap
+
+Hiển thị dạng timeline.
+
+Week 1
+
+PostgreSQL Fundamentals
+
+Week 2
+
+REST API Development
+
+Week 3
+
+Docker
+
+Week 4
+
+AWS Deployment
+
+Mỗi tuần có:
+
+* Learning goals.
+* Key topics.
+* Mini project.
+* Expected outcome.
+
+Phần cuối:
+
+Current Skill Coverage
+
+58%
+
+Projected Skill Coverage
+
+~80%
+
+Có disclaimer:
+
+"Projected coverage is an estimate based on the job requirements and does not guarantee future hiring outcomes."
+
+---
+
+# 5. Navigation
+
+Navbar đơn giản.
+
+Logo:
+
+AI Talent Match
+
+Navigation:
+
+Jobs
+
+Freelancers
+
+How It Works
+
+CTA:
+
+Post a Job
+
+Không cần xây authentication phức tạp cho MVP.
+
+Có thể dùng dữ liệu demo.
+
+---
+
+# 6. Phong cách giao diện
+
+Thiết kế theo phong cách hiện đại của SaaS startup.
+
+Ưu tiên:
+
+* Minimal.
+* Professional.
+* Clean.
+* Lots of whitespace.
+* Rounded cards.
+* Subtle shadows.
+* Clear visual hierarchy.
+* Responsive.
+* Dashboard-oriented UI.
+
+Không sử dụng quá nhiều màu sắc.
+
+Match Score cần là yếu tố nổi bật nhất.
+
+UI nên tạo cảm giác giống sản phẩm HR Tech / AI SaaS.
+
+Typography rõ ràng.
+
+Các component nên được tái sử dụng.
+
+Ví dụ:
+
+Button
+
+Card
+
+Badge
+
+Progress Bar
+
+Match Score Circle
+
+Skill Tag
+
+Upload Area
+
+AI Analysis Panel
+
+Roadmap Timeline
+
+Score Breakdown
+
+---
+
+# 7. Trạng thái loading của AI
+
+Tất cả chức năng AI cần có loading state tốt.
+
+Ví dụ khi phân tích Job:
+
+"AI is analyzing your job description..."
+
+Có thể hiển thị các bước:
+
+Understanding requirements
+
+Extracting skills
+
+Identifying missing information
+
+Structuring job data
+
+Khi phân tích CV:
+
+"AI is analyzing the freelancer profile..."
+
+Không để người dùng bấm nút nhiều lần trong lúc AI đang xử lý.
+
+---
+
+# 8. Error State
+
+Nếu API AI lỗi:
+
+Hiển thị:
+
+"We couldn't analyze this content right now. Please try again."
+
+Không làm crash toàn bộ trang.
+
+Nếu CV không có đủ text:
+
+"We couldn't find enough information in this CV to build a complete profile."
+
+---
+
+# 9. AI Architecture
+
+LLM không chịu trách nhiệm tính Match Score.
+
+Pipeline:
+
+Raw Job Description
+→ LLM Job Parser
+→ Structured Job JSON
+
+CV PDF
+→ PDF Text Extraction
+→ LLM CV Parser
+→ Structured Freelancer JSON
+
+Structured Job
++
+Structured Freelancer
+→ Matching Engine written in code
+→ Match Score
+→ Matched Skills
+→ Missing Skills
+
+Sau đó:
+
+Matching Result
+→ LLM
+→ Human-readable Explanation
+
+Missing Skills
++
+Job Requirements
++
+Freelancer Profile
+→ LLM
+→ Development Roadmap
+
+---
+
+# 10. Công nghệ đề xuất
+
+Frontend:
+
+Next.js
+
+TypeScript
+
+Tailwind CSS
+
+shadcn/ui nếu cần component nhanh.
+
+Backend:
+
+FastAPI hoặc Next.js API Route.
+
+Database:
+
+Supabase PostgreSQL.
+
+AI:
+
+Gemini API.
+
+Default model:
+
+Gemini Flash-Lite.
+
+Model dùng cho explanation hoặc roadmap nếu cần:
+
+Gemini Flash.
+
+PDF parser:
+
+PyMuPDF nếu backend Python.
+
+Validation:
+
+Pydantic nếu Python.
+
+Zod nếu TypeScript.
+
+---
+
+# 11. Những chức năng KHÔNG cần làm trong MVP
+
+Không triển khai:
+
+Payment.
+
+Chat realtime.
+
+Escrow.
+
+Notification system.
+
+Complex authentication.
+
+Social login.
+
+Admin dashboard.
+
+Reviews.
+
+Ratings.
+
+Bidding system.
+
+Email system.
+
+Video call.
+
+GitHub integration.
+
+LinkedIn integration.
+
+Automatic website crawling.
+
+Những chức năng này có thể liệt kê trong Future Improvements nhưng không cần code.
+
+---
+
+# 12. Demo Data
+
+Cần tạo dữ liệu giả để demo.
+
+Khoảng:
+
+3 Jobs.
+
+5 Freelancer Profiles.
+
+Nên cố tình tạo:
+
+Một freelancer Match Score cao khoảng 85–95%.
+
+Một freelancer khoảng 65–80%.
+
+Một freelancer khoảng 40–60%.
+
+Như vậy demo sẽ thể hiện rõ Matching Engine phân biệt được chất lượng candidate.
+
+Không sử dụng CV thật chứa dữ liệu cá nhân.
+
+---
+
+# 13. Mục tiêu cuối cùng của MVP
+
+Flow quan trọng nhất cần hoạt động end-to-end:
+
+Client enters Job Description
+
+→ AI analyzes job
+
+→ Job becomes structured data
+
+→ Freelancer uploads CV
+
+→ AI analyzes freelancer
+
+→ Profile becomes structured data
+
+→ Matching Engine compares both
+
+→ System calculates Match Score
+
+→ System explains why they match
+
+→ System detects missing skills
+
+→ AI generates personalized development roadmap
+
+Đây là flow quan trọng nhất của toàn bộ dự án.
+
+Ưu tiên đảm bảo flow này hoạt động ổn định trước khi xây thêm bất kỳ chức năng phụ nào.

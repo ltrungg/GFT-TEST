@@ -1,0 +1,45 @@
+{
+  "id": "freelancer-demo-fullstack",
+  "displayName": "Demo Freelancer",
+  "professionalTitle": "Fullstack Developer",
+  "summary": "Fullstack developer focused on React and Node.js business applications.",
+  "experienceLevel": "mid",
+  "domains": ["SaaS", "E-commerce"],
+  "skills": [
+    {
+      "name": "React",
+      "level": "advanced",
+      "years": 3,
+      "evidence": ["Built an order management dashboard with reusable components."]
+    },
+    {
+      "name": "TypeScript",
+      "level": "intermediate",
+      "years": 2,
+      "evidence": ["Maintained typed frontend and backend modules."]
+    },
+    {
+      "name": "Node.js",
+      "level": "intermediate",
+      "years": 2,
+      "evidence": ["Implemented REST endpoints and background jobs."]
+    },
+    {
+      "name": "PostgreSQL",
+      "level": "beginner",
+      "years": 1,
+      "evidence": ["Designed tables and queries for a small internal tool."]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Service booking dashboard",
+      "description": "A dashboard for managing customers, schedules, and booking status.",
+      "technologies": ["React", "TypeScript", "Node.js"]
+    }
+  ],
+  "education": ["BSc in Computer Science"],
+  "languages": ["Vietnamese", "English"],
+  "profileCompleteness": 92,
+  "portfolioLinks": []
+}

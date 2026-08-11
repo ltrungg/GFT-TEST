@@ -1,0 +1,63 @@
+PHẦN 1 – CÁCH THỰC HIỆN BÀI TEST
+Cách thực hiện và nộp bài test
+Bước 1: Bạn chọn 1 trong 2 đề ở phần 2,
+Bước 2:
+● Thực hiện theo yêu cầu đề bài (Ứng viên chỉ cần nộp một Track, đối với các ứng
+viên giải quyết được nhiều hơn 1 vấn đề sẽ được điểm cộng).
+● Thời gian thực hiện bài test: 07 ngày, từ thời điểm ứng viên nhận đề
+ngày 09/08/2026 đến 23 giờ 59 phút ngày 15/08/2026, theo giờ Việt
+Nam.
+Bước 3: Quay 1 video 5 phút mô tả sản phẩm cuối của bạn (đến phần bạn đã thực hiện
+được)
+Bước 4: Nộp bài theo đúng các nguyên tắc ở Phần 3
+● Bạn được dùng mọi công cụ hỗ trợ như công cụ AI hỗ trợ, thư viện có sẵn, code
+mẫu trên mạng.
+
+LƯU Ý DÀNH CHO ỨNG VIÊN
+GFT không tìm kiếm một sản phẩm hoàn hảo trong thời gian 07
+ngày. Điều GFT quan tâm là cách ứng viên:
+● Hiểu nhiệm vụ;
+● Xác định đúng vấn đề;
+● Lựa chọn phạm vi;
+● Ưu tiên công việc;
+● Sử dụng AI;
+● Hoàn thiện sản phẩm;
+● Trình bày kết quả;
+● Nhận diện giới hạn;
+● Đưa ra hướng cải tiến.
+Ứng viên được khuyến khích trình bày trung thực những nội dung đã hoàn thành, những
+nội dung chưa hoàn thành và nguyên nhân dẫn đến các quyết định trong quá trình thực
+hiện.
+Một giải pháp đơn giản, rõ ràng và hoạt động tốt có thể được đánh giá cao hơn một
+giải pháp phức tạp nhưng thiếu ổn định, thiếu trọng tâm hoặc khó sử dụng.
+PHẦN 2 - NỘI DUNG CÁC TRACK ĐỀ BÀI
+
+TRACK A — Web/App: Nền tảng Kết nối Việc làm thông minh
+Đề bài: Xây dựng một nền tảng kết nối việc làm tự do, trong đó khách hàng có thể đăng
+công việc, freelancer có thể tạo hồ sơ và hai bên có thể tìm kiếm, ghép nối hoặc tương tác
+với nhau. USP là có AI ứng dụng để tìm ra tỷ lệ phù hợp, đưa ra gợi ý và đưa ra lộ trình
+phát triển cho Freelancer
+Bài toán cần giải:
+● Mô tả công việc do khách hàng cung cấp có thể thiếu thông tin, không rõ yêu cầu,
+sử dụng thuật ngữ không thống nhất hoặc chưa xác định được kỹ năng cần thiết.
+● Hồ sơ freelancer có thể tồn tại dưới nhiều định dạng khác nhau như PDF, portfolio,
+đường dẫn website. Thông tin có thể dài, thiếu cấu trúc hoặc khó so sánh.
+● Hệ thống cần hỗ trợ ghép đúng người với đúng công việc và giải thích được lý do
+ghép nối.
+● Đưa ra thang điểm và lộ trình để phát triển cho Freelancer có điểm số thấp.
+
+PHẦN 3 - HƯỚNG DẪN NỘP BÀI
+
+Ứng viên gửi toàn bộ sản phẩm bàn giao thông qua nền tảng do GFT cung
+cấp. Hồ sơ nộp bài cần bao gồm:
+1. Mã nguồn chương trình;
+2. Tài liệu tóm tắt kiến trúc hệ thống;
+3. Hướng dẫn cài đặt hoặc khởi chạy;
+4. Video giới thiệu sản phẩm, tối đa 05 phút;
+5. Dữ liệu mẫu và tài liệu hỗ trợ, nếu có;
+6. Danh sách công cụ, mô hình, API và nguồn tham khảo chính;
+7. Đường dẫn sản phẩm đã triển khai, nếu có.
+Ứng viên cần kiểm tra khả năng truy cập của toàn bộ file và đường dẫn trước khi hoàn
+tất việc nộp bài.
+Bài thi được xem là nộp thành công khi hệ thống của GFT ghi nhận đầy đủ sản phẩm trước
+thời hạn quy định.

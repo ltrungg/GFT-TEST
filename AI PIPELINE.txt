@@ -1,0 +1,37 @@
+                    AI PIPELINE
+
+Job Description
+      │
+      ▼
+Gemini 2.5 Flash-Lite
+      │
+      ▼
+Structured Job JSON
+      │
+      │
+      ├───────────────┐
+      │               │
+      ▼               ▼
+Matching Engine    Freelancer CV
+   (CODE)               │
+                        ▼
+                PDF → Extract Text
+                        │
+                        ▼
+                Gemini 2.5 Flash-Lite
+                        │
+                        ▼
+                Freelancer JSON
+                        │
+                        ▼
+                 Matching Engine
+                        │
+            ┌───────────┴───────────┐
+            ▼                       ▼
+       Match Score              Skill Gap
+         (CODE)                     │
+                                    ▼
+                           Gemini 2.5 Flash
+                                    │
+                                    ▼
+                                Roadmap
