@@ -4,6 +4,60 @@ This file records completed work and durable session context in reverse
 chronological order. It is not a substitute for Git history; focus on intent,
 decisions, verification, failures, and handoff value.
 
+## 2026-08-12T17:15:00+07:00 - Complete FitLance UI Optimization Delivery
+
+### Goal
+
+Publish the loading/animation and response-optimization patch while ensuring
+the external account sheet and all local secrets stay out of the repository.
+
+### Work Completed
+
+- Committed and pushed the source, documentation, and ignore changes as
+  `e3109d3` (`perf: smooth FitLance UI and protect local accounts`).
+- Confirmed source/performance commit
+  `e3109d3f08a4b09e3f95dfa478a573f72b23bbdf` was pushed to `main`; this final
+  handoff update is a follow-up docs-only commit.
+- Confirmed the Vercel GitHub deployment
+  `dpl_E1KfMeCe5yAKn4hzaDzQRR3ieHie` is `Ready`, target `production`, and
+  aliased to `https://fitlance-sigma.vercel.app`.
+- Verified production `GET /`, `GET /login`, and `GET /api/health` all return
+  HTTP 200; health reports `status=ok` and `stage=mvp-runtime`.
+- Verified production login markup contains generic credentials copy and does
+  not contain the account/password values or the old `DEMO ACCOUNTS` panel.
+- Inspected the production `/freelancers` tab directly: navigation rendered,
+  12 synthetic profiles were visible, and no browser error was observed.
+- Kept the existing local server on port `3000` running under PID `13872`.
+
+### Verification
+
+- `npm run typecheck`: passed.
+- `npm run test -- --run`: passed, 4 files and 6 tests.
+- `npx prisma validate --schema .\\prisma\\schema.prisma`: passed.
+- `npm run build`: passed; shared First Load JS was approximately 103 kB.
+- `npm run db:seed`: passed; 4 users, 40 skills, 10 jobs, and 12 profiles.
+- `git diff --check` and `git diff --cached --check`: passed.
+- Staged scope was exactly the intended 25 repository files.
+- No `.env`, `info.txt`, `Account.txt`, or `.vercel/project.json` path is
+  tracked or staged; account/password literal scan of the index returned no
+  match; `.env.example` retained only placeholders.
+
+### Risks and Remaining Work
+
+- Previously published Git history may contain the old synthetic demo values.
+  No history rewrite was authorized. Rotate the exposed database/Gemini
+  credentials before real use.
+- Raw CV retention/deletion, rate limiting, CSRF review, registration,
+  password reset, provider retry/backoff, and reviewed production migrations
+  remain outside this request.
+- Browser-level performance and visual regression budgets remain Unknown.
+
+### Exact Next Action
+
+The current request is complete. A future session should begin with credential
+rotation and production hardening if the user wants to move beyond the
+synthetic MVP window.
+
 ## 2026-08-12T16:59:59+07:00 - Checkpoint: Optimize FitLance UI and Protect Seed Accounts
 
 ### Current Objective

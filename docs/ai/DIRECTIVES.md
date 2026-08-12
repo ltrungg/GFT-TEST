@@ -5,26 +5,24 @@ current or pending work here; move completed work to `AI_SESSION.md`.
 
 ## Current Priority
 
-- Publish the completed FitLance loading, animation, performance, and
-  secret-safe seed-account changes to `origin/main`, then verify the GitHub-
-  triggered Vercel deployment.
-- The current working tree contains the complete demo path plus route-level
-  skeleton loading, native pending-submit spinners, reduced-motion support,
-  request-scoped session memoization, and explicit Prisma read projections.
+- No work remains in the current request. The loading/animation,
+  performance, external account sheet, Git safety, and production deployment
+  checks are complete.
+- Source/performance commit `e3109d3f08a4b09e3f95dfa478a573f72b23bbdf` is
+  published on `main`; this final handoff update follows it as a docs-only
+  commit.
+- The current runtime includes route-level skeleton loading, native
+  pending-submit spinners, reduced-motion support, request-scoped session
+  memoization, and explicit Prisma read projections.
 - `prisma/seed.ts` reads synthetic account sections from the external
   `C:\Users\ADMIN\Desktop\cv\GFT\Account.txt` file, or from the
   `FITLANCE_ACCOUNT_FILE` override. Account values are never rendered by the
-  web UI and the file must remain outside Git.
+  web UI and the file remains outside Git.
 - The connected PostgreSQL schema is synchronized and the synthetic IT seed is
   present. The user-authorized database command was
   `npx prisma db push --schema .\\prisma\\schema.prisma`.
-- Git is on branch `main` with remote
-  `https://github.com/ltrungg/GFT-TEST.git`; the current UI/performance patch
-  is still uncommitted. Stage only repository-safe files. Never stage
-  `Account.txt`, `.env`, `info.txt`, or `.vercel`.
-- Vercel project `fitlance` is linked to the GitHub repository and deploys the
-  `main` branch. The verified production demo is
-  `https://fitlance-sigma.vercel.app`.
+- Vercel production deployment `dpl_E1KfMeCe5yAKn4hzaDzQRR3ieHie` is `Ready`
+  and aliased at `https://fitlance-sigma.vercel.app`.
 - The Vercel deployment is a synthetic GFT demo only until the database and
   Gemini credentials are rotated; do not add real CVs or user data.
 - The test window ends at `2026-08-15T23:59:00+07:00`.
@@ -75,14 +73,12 @@ current or pending work here; move completed work to `AI_SESSION.md`.
 
 ## Next-Session Handoff
 
-1. Verify the pushed `main` tip, clean worktree, and Vercel deployment status;
-   check `/`, `/login`, and `/api/health`.
-2. Rotate database and Gemini credentials, then replace the values in Vercel
+1. Rotate database and Gemini credentials, then replace the values in Vercel
    Production and the local ignored `.env` without recording them in the
    repository.
-3. Add raw CV retention/deletion, request rate limiting, CSRF protections, and
+2. Add raw CV retention/deletion, request rate limiting, CSRF protections, and
    a reviewed production migration workflow.
-4. Add registration/password reset only after the core authorization tests are
+3. Add registration/password reset only after the core authorization tests are
    extended.
-5. Improve Gemini error/retry handling and add integration coverage around the
+4. Improve Gemini error/retry handling and add integration coverage around the
    provider boundary.
