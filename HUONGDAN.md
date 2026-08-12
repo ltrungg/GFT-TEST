@@ -25,6 +25,19 @@ Open `http://localhost:3000` after the development server starts.
 this FitLance setup. Inspect the Prisma diff before applying it to any other
 database, and use reviewed migrations for production.
 
+## Deployed demo
+
+The current Vercel production deployment is available at:
+
+<https://fitlance-sigma.vercel.app>
+
+Project `fitlance` is connected to the GitHub repository
+`https://github.com/ltrungg/GFT-TEST.git` with `main` as the deployment branch.
+Vercel is configured with the Next.js framework preset and the server-side
+Production environment variables listed below. Treat this deployment as a
+synthetic GFT demo until the exposed database and Gemini credentials are
+rotated.
+
 ## Environment
 
 Set these variables in the ignored `.env` file:

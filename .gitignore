@@ -15,3 +15,5 @@ info.txt
 *.pdf
 *.docx
 .DS_Store
+
+.vercel

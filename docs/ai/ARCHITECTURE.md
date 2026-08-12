@@ -85,6 +85,24 @@ create/update the linked profile, browse active jobs, and view match details
 linked to that profile. Ownership checks are enforced in the service layer in
 addition to page/API guards.
 
+## Current deployment
+
+Status: Verified
+
+The application is deployed as a Vercel Next.js project named `fitlance` in the
+`le-trungs-projects-df4775cd` scope. The project is connected to the GitHub
+repository `https://github.com/ltrungg/GFT-TEST.git` and uses `main` for
+production deployments. The stable production URL is
+`https://fitlance-sigma.vercel.app`.
+
+Vercel Production has server-side values for `DATABASE_URL`, `DIRECT_URL`, and
+`GEMINI_API_KEY`, plus `GEMINI_MODEL` and `NEXT_PUBLIC_APP_NAME`. Their values
+are intentionally excluded from repository documentation. The deployment does
+not run schema changes or seed commands during the build; the PostgreSQL schema
+and synthetic records were prepared separately before the deployment check.
+The public deployment remains a synthetic GFT demo until the exposed database
+and Gemini credentials are rotated.
+
 ## Architectural decisions
 
 ### ADR-001: Use Seven Separate Memory Documents

@@ -40,6 +40,17 @@ skills, and explanations.
 See `docs/ARCHITECTURE.md` for component boundaries and `HUONGDAN.md` for the
 local run guide. See `design.md` for the route map and visual reference notes.
 
+## Deployed demo
+
+The current production demo is available at
+<https://fitlance-sigma.vercel.app>. The Vercel project `fitlance` is connected
+to `https://github.com/ltrungg/GFT-TEST.git` and deploys from `main`.
+
+This deployment is for the GFT test window and synthetic data only. The
+database and Gemini credentials used for the deployment originated from local
+configuration material that is treated as exposed; rotate them before using
+the public deployment with real data.
+
 ## Local setup
 
 1. Install Node.js 20 or newer.
@@ -89,8 +100,9 @@ Synthetic demo accounts:
 | Freelancer | `quanghuy@fitlance.local` | `Freelancer123!` |
 | Admin | `admin@fitlance.local` | `Admin123!` |
 
-These credentials are for local synthetic testing only. Replace or remove them
-before deploying the application.
+These credentials are for synthetic testing only. They are available in the
+current GFT demo deployment; replace or disable them before using the
+application with real users or data.
 
 ## UI routes
 

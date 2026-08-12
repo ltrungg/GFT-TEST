@@ -30,6 +30,10 @@ any process or tab.
 10. The values in `info.txt` are treated as exposed. Never print, commit, or
     copy them into documentation. Rotate the database and Gemini credentials
     before production use.
+11. Vercel project `fitlance` is connected to the GitHub repository
+    `https://github.com/ltrungg/GFT-TEST.git` and has a live production demo at
+    `https://fitlance-sigma.vercel.app`. Until the exposed credentials are
+    rotated, this deployment is restricted to synthetic test data.
 
 ## Security Boundaries
 

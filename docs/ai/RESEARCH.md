@@ -5,6 +5,45 @@ a raw activity log or a place for unsupported guesses.
 
 ## Verified Findings
 
+### Finding: FitLance Is Linked to Vercel and Deployed to Production
+
+Status: Verified
+
+Date: 2026-08-12
+
+Scope: Vercel project configuration and production runtime
+
+Finding:
+
+The `fitlance` Vercel project is connected to the GitHub repository
+`https://github.com/ltrungg/GFT-TEST.git` and deploys the `main` branch with the
+Next.js framework preset. The production deployment is live at
+`https://fitlance-sigma.vercel.app`.
+
+Evidence:
+
+- `npx vercel git connect https://github.com/ltrungg/GFT-TEST.git` returned
+  `Connected` for project `fitlance`.
+- The production deployment ID was
+  `dpl_5e4LMTWE18pguwfxFRo58TDAPoVS` and Vercel reported `READY`.
+- The Vercel build completed `npm run build`, generated the App Router and API
+  routes, and promoted the deployment to the stable alias above.
+- HTTP checks returned status 200 for `/`, `/login`, and `/api/health`.
+  The health response reported `FitLance`, `ok`, and `mvp-runtime`.
+- A production customer login returned HTTP 200; `/api/auth/me` returned role
+  `CUSTOMER`; `/api/jobs` returned 10 seeded jobs.
+
+Implications:
+
+The repository now has both a manually verified production deployment and a
+GitHub-connected Vercel project for future `main` updates. The deployed runtime
+uses the existing Prisma database and server-side Gemini configuration.
+
+Open questions:
+
+- Credential rotation and production hardening remain required before real user
+  data or non-synthetic CVs are allowed.
+
 ### Finding: FitLance MVP Runtime Is Implemented
 
 Status: Verified

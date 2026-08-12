@@ -4,6 +4,65 @@ This file records completed work and durable session context in reverse
 chronological order. It is not a substitute for Git history; focus on intent,
 decisions, verification, failures, and handoff value.
 
+## 2026-08-12T15:46:11+07:00 - Connect FitLance to Vercel and Deploy Production
+
+### Goal
+
+Connect the FitLance repository to the user-supplied GitHub remote through
+Vercel, configure the required server-side Production environment variables,
+deploy the Next.js MVP, and verify the live runtime.
+
+### Work Completed
+
+- Confirmed the repository is on `main`, initially clean at commit `4ea80e3`,
+  with remote `https://github.com/ltrungg/GFT-TEST.git`.
+- Used Vercel CLI 58.9.2 through `npx`; the authenticated account resolved to
+  the `le-trungs-projects-df4775cd` scope.
+- Created and linked Vercel project `fitlance`, producing the ignored local
+  `.vercel/project.json` link metadata.
+- Configured Production values for `DATABASE_URL`, `DIRECT_URL`,
+  `GEMINI_API_KEY`, `GEMINI_MODEL`, and `NEXT_PUBLIC_APP_NAME` without printing
+  any secret value. The database and Gemini values were stored as sensitive.
+- Connected the Vercel project to
+  `https://github.com/ltrungg/GFT-TEST.git` with `npx vercel git connect`.
+- The first production deployment built successfully but failed afterward
+  because the new project had the static-site `public` output directory. Set
+  the project framework to Next.js and reset the output directory to the
+  Next.js default, then redeployed successfully.
+- Recorded the live deployment at `https://fitlance-sigma.vercel.app` and
+  updated the product and seven-document handoff documentation.
+
+### Verification
+
+- Vercel deployment `dpl_5e4LMTWE18pguwfxFRo58TDAPoVS` reported `READY` and
+  target `production`; the build generated the App Router pages and API
+  serverless functions.
+- `GET /` returned HTTP 200, `GET /login` returned HTTP 200, and
+  `GET /api/health` returned HTTP 200 with `status=ok` and `stage=mvp-runtime`.
+- Production customer login returned HTTP 200; `/api/auth/me` returned role
+  `CUSTOMER`; `/api/jobs` returned 10 seeded jobs.
+- `npm run typecheck` passed; `npm run test -- --run` passed with 4 files and 6
+  tests; `git diff --check` passed; the documentation secret scan found no
+  credential assignments or secret values.
+- No process was closed. The existing port-3000 server remained listening; at
+  the final check its owner was PID 13872. The earlier documented PID 10296
+  was not present, so the reason for that process identity change is Unknown.
+
+### Risks and Remaining Work
+
+- The configured database and Gemini credentials originated from exposed local
+  material and must be rotated before real users, real CVs, or production data
+  are allowed. The deployed site is restricted to synthetic GFT testing.
+- Raw CV retention/deletion, rate limiting, CSRF review, registration,
+  password reset, provider retry/backoff, and reviewed production migrations
+  remain pending.
+
+### Exact Next Action
+
+Rotate the database and Gemini credentials, update the Vercel Production
+variables and local ignored `.env`, then rerun the live health, login, and
+database smoke checks before allowing non-synthetic use.
+
 ## 2026-08-11T23:01:35+07:00 - Close the Six-Part MVP Goal
 
 ### Goal

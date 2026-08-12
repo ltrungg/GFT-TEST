@@ -7,7 +7,7 @@ entry before relying on it when files may have moved or been regenerated.
 
 | Item | Location | Type | Status | Notes |
 | --- | --- | --- | --- | --- |
-| Workspace/Git root | `.` | Canonical | Verified | Repository root on branch `main`; release commit `45980f4` is published and the worktree was clean at verification. |
+| Workspace/Git root | `.` | Canonical | Verified | Repository root on branch `main`; the current published tip is resolved with `git ls-remote origin refs/heads/main` at session close. |
 | Human introduction | `README.md` | Canonical | Verified | FitLance product overview, setup, demo accounts, routes, and limitations. |
 | Local run guide | `HUONGDAN.md` | Canonical | Verified | Environment, Prisma, seed, demo, and security instructions. |
 | License | `LICENSE` | Canonical | Verified | MIT License for FitLance. |
@@ -41,6 +41,13 @@ entry before relying on it when files may have moved or been regenerated.
   commits are published on `origin/main`. Run
   `git ls-remote origin refs/heads/main` to resolve the current tip because
   this value changes whenever the repository is updated.
+- Vercel project: `fitlance` in the `le-trungs-projects-df4775cd` scope.
+  Status: Verified and connected to the GitHub remote above; the project uses
+  the Next.js framework preset and deploys from `main`.
+- Vercel production deployment: `https://fitlance-sigma.vercel.app`.
+  Status: Verified and live; deployment ID
+  `dpl_5e4LMTWE18pguwfxFRo58TDAPoVS` returned HTTP 200 for `/` and
+  `/api/health` during the 2026-08-12 deployment check.
 - Supabase-hosted PostgreSQL configured through local `.env`.
   Status: Verified by `npx prisma db push` and a Prisma count query; secret
   values are intentionally not recorded here.

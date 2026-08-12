@@ -17,6 +17,11 @@ current or pending work here; move completed work to `AI_SESSION.md`.
   `https://github.com/ltrungg/GFT-TEST.git`. The implementation and final
   handoff updates are published to `origin/main`; verify the current tip with
   `git ls-remote origin refs/heads/main` at the start of a later session.
+- Vercel project `fitlance` is linked to the GitHub repository and deploys the
+  `main` branch. The verified production demo is
+  `https://fitlance-sigma.vercel.app`.
+- The Vercel deployment is a synthetic GFT demo only until the database and
+  Gemini credentials are rotated; do not add real CVs or user data.
 - The test window ends at `2026-08-15T23:59:00+07:00`.
 
 ## Verified MVP Scope
@@ -45,8 +50,9 @@ current or pending work here; move completed work to `AI_SESSION.md`.
 
 ## Known Risks and Pending Work
 
-- Credentials originating in `info.txt` remain exposed and must be rotated
-  before production use.
+- Credentials originating in `info.txt` remain exposed. They are configured in
+  the current Vercel demo, so the deployment must remain synthetic-only until
+  the database and Gemini credentials are rotated.
 - Raw CV retention/deletion is not implemented.
 - Auth/API rate limiting, CSRF review, registration, and password reset are
   not implemented.
@@ -60,10 +66,10 @@ current or pending work here; move completed work to `AI_SESSION.md`.
 
 ## Next-Session Handoff
 
-1. Verify the published `main` tip and the clean worktree before new feature
-   work.
-2. Rotate database and Gemini credentials and remove their exposure from any
-   deployment configuration.
+1. Verify the published `main` tip, clean worktree, and live Vercel health
+   endpoint before new feature work.
+2. Rotate database and Gemini credentials, then replace the values in Vercel
+   Production without recording them in the repository.
 3. Add raw CV retention/deletion, request rate limiting, CSRF protections, and
    production migration workflow.
 4. Add registration/password reset only after the core authorization tests are
