@@ -21,7 +21,7 @@ export default async function DashboardPage({ searchParams }: DashboardProps) {
             <h1>Welcome, {user.name}.</h1>
             <p>Your FitLance workspace is scoped to the permissions of your account.</p>
           </div>
-          <span className="role-chip">{user.email}</span>
+          <span className="role-chip">Workspace active</span>
         </section>
 
         {params.error === "forbidden" && (

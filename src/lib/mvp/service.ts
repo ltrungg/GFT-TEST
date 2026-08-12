@@ -65,7 +65,8 @@ export async function createJobFromInput(input: {
       budgetMin: input.budgetMin,
       budgetMax: input.budgetMax,
       normalizedData: asJson(profile)
-    }
+    },
+    select: { id: true }
   });
 
   return { id: job.id, profile };
@@ -86,7 +87,7 @@ export async function createFreelancerFromInput(input: {
 
   const provider = getAiProvider();
   const profile = freelancerSchema.parse(await provider.extractFreelancer(sourceText));
-  const existing = await db.freelancerProfile.findUnique({ where: { userId: input.userId } });
+  const existing = await db.freelancerProfile.findUnique({ where: { userId: input.userId }, select: { id: true } });
   const data = {
     displayName: profile.displayName,
     professionalTitle: profile.professionalTitle,
@@ -95,8 +96,8 @@ export async function createFreelancerFromInput(input: {
     normalizedData: asJson(profile)
   };
   const saved = existing
-    ? await db.freelancerProfile.update({ where: { id: existing.id }, data })
-    : await db.freelancerProfile.create({ data: { ...data, userId: input.userId } });
+    ? await db.freelancerProfile.update({ where: { id: existing.id }, data, select: { id: true } })
+    : await db.freelancerProfile.create({ data: { ...data, userId: input.userId }, select: { id: true } });
 
   return { id: saved.id, profile };
 }
@@ -117,7 +118,10 @@ export async function calculateAndPersistMatches(
   jobId: string,
   user: AuthenticatedUser
 ): Promise<void> {
-  const job = await db.job.findUnique({ where: { id: jobId } });
+  const job = await db.job.findUnique({
+    where: { id: jobId },
+    select: { id: true, ownerId: true, normalizedData: true }
+  });
   if (!job) {
     throw new Error("Job not found.");
   }
@@ -126,7 +130,10 @@ export async function calculateAndPersistMatches(
   }
 
   const jobProfile = parseJobProfile(job.normalizedData, job.id);
-  const profiles = await db.freelancerProfile.findMany({ where: { normalizedData: { not: Prisma.JsonNull } } });
+  const profiles = await db.freelancerProfile.findMany({
+    where: { normalizedData: { not: Prisma.JsonNull } },
+    select: { id: true, normalizedData: true }
+  });
   await db.$transaction(
     profiles.map((profile) => {
       const freelancerProfile = parseFreelancerProfile(profile.normalizedData, profile.id);
@@ -146,21 +153,88 @@ export async function listJobsForUser(user: AuthenticatedUser) {
     : user.role === UserRole.CUSTOMER
       ? { ownerId: user.id }
       : { status: "ACTIVE" as const };
-  return db.job.findMany({ where, orderBy: { createdAt: "desc" }, include: { _count: { select: { matches: true } } } });
+  return db.job.findMany({
+    where,
+    orderBy: { createdAt: "desc" },
+    select: {
+      id: true,
+      ownerId: true,
+      title: true,
+      category: true,
+      location: true,
+      workMode: true,
+      budgetMin: true,
+      budgetMax: true,
+      status: true,
+      normalizedData: true,
+      createdAt: true,
+      updatedAt: true,
+      _count: { select: { matches: true } }
+    }
+  });
 }
 
 export async function listProfilesForUser(user: AuthenticatedUser) {
   const where = user.role === UserRole.FREELANCER ? { userId: user.id } : {};
-  return db.freelancerProfile.findMany({ where, orderBy: { updatedAt: "desc" } });
+  return db.freelancerProfile.findMany({
+    where,
+    orderBy: { updatedAt: "desc" },
+    select: {
+      id: true,
+      userId: true,
+      displayName: true,
+      professionalTitle: true,
+      location: true,
+      availability: true,
+      sourceFileName: true,
+      normalizedData: true,
+      createdAt: true,
+      updatedAt: true
+    }
+  });
 }
 
 export async function getJobWithMatches(jobId: string, user: AuthenticatedUser) {
   const job = await db.job.findUnique({
     where: { id: jobId },
-    include: {
+    select: {
+      id: true,
+      ownerId: true,
+      title: true,
+      rawDescription: true,
+      category: true,
+      location: true,
+      workMode: true,
+      budgetMin: true,
+      budgetMax: true,
+      status: true,
+      normalizedData: true,
+      createdAt: true,
+      updatedAt: true,
       matches: {
         orderBy: { score: "desc" },
-        include: { freelancer: true, roadmap: true }
+        select: {
+          id: true,
+          jobId: true,
+          freelancerId: true,
+          score: true,
+          resultData: true,
+          createdAt: true,
+          freelancer: {
+            select: {
+              id: true,
+              userId: true,
+              displayName: true,
+              professionalTitle: true,
+              location: true,
+              availability: true,
+              sourceFileName: true,
+              normalizedData: true,
+              createdAt: true,
+              updatedAt: true
+            }
+          },
+        }
       }
     }
   });
@@ -176,10 +250,46 @@ export async function getJobWithMatches(jobId: string, user: AuthenticatedUser) 
 export async function getMatchForUser(matchId: string, user: AuthenticatedUser) {
   const match = await db.match.findUnique({
     where: { id: matchId },
-    include: {
-      job: true,
-      freelancer: true,
-      roadmap: true
+    select: {
+      id: true,
+      jobId: true,
+      freelancerId: true,
+      score: true,
+      resultData: true,
+      createdAt: true,
+      job: {
+        select: {
+          id: true,
+          ownerId: true,
+          title: true,
+          category: true,
+          location: true,
+          workMode: true,
+          budgetMin: true,
+          budgetMax: true,
+          status: true,
+          normalizedData: true,
+          createdAt: true,
+          updatedAt: true
+        }
+      },
+      freelancer: {
+        select: {
+          id: true,
+          userId: true,
+          displayName: true,
+          professionalTitle: true,
+          location: true,
+          availability: true,
+          sourceFileName: true,
+          normalizedData: true,
+          createdAt: true,
+          updatedAt: true
+        }
+      },
+      roadmap: {
+        select: { id: true, matchId: true, data: true, createdAt: true }
+      }
     }
   });
   if (!match) {

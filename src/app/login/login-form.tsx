@@ -2,27 +2,30 @@
 
 import { useActionState } from "react";
 import { loginAction, type LoginActionState } from "@/lib/auth/actions";
+import { PendingSubmitButton } from "@/components/pending-submit-button";
 
 const initialState: LoginActionState = {};
 
 export function LoginForm({ nextPath }: { nextPath?: string }) {
-  const [state, formAction, pending] = useActionState(loginAction, initialState);
+  const [state, formAction] = useActionState(loginAction, initialState);
 
   return (
     <form className="auth-form" action={formAction}>
       <input type="hidden" name="next" value={nextPath ?? "/dashboard"} />
       <label>
         Email
-        <input name="email" type="email" autoComplete="email" placeholder="customer@fitlance.local" required />
+        <input name="email" type="email" autoComplete="email" placeholder="you@example.com" required />
       </label>
       <label>
         Password
         <input name="password" type="password" autoComplete="current-password" placeholder="Your password" required />
       </label>
       {state.error && <p className="form-error" role="alert">{state.error}</p>}
-      <button className="button button-primary button-submit" type="submit" disabled={pending}>
-        {pending ? "Signing in..." : "Sign in"}
-      </button>
+      <PendingSubmitButton
+        className="button button-primary button-submit"
+        idleLabel="Sign in"
+        pendingLabel="Signing in..."
+      />
     </form>
   );
 }

@@ -5,18 +5,23 @@ current or pending work here; move completed work to `AI_SESSION.md`.
 
 ## Current Priority
 
-- Keep the focused FitLance Track A MVP reliable through the GFT test window;
-  the core implementation and live smoke audit are complete.
-- The current working tree contains the implementation for the complete demo
-  path: authenticated job input, validated normalization, PDF/text profile
-  parsing, deterministic matching, skill gaps, and roadmap persistence.
+- Publish the completed FitLance loading, animation, performance, and
+  secret-safe seed-account changes to `origin/main`, then verify the GitHub-
+  triggered Vercel deployment.
+- The current working tree contains the complete demo path plus route-level
+  skeleton loading, native pending-submit spinners, reduced-motion support,
+  request-scoped session memoization, and explicit Prisma read projections.
+- `prisma/seed.ts` reads synthetic account sections from the external
+  `C:\Users\ADMIN\Desktop\cv\GFT\Account.txt` file, or from the
+  `FITLANCE_ACCOUNT_FILE` override. Account values are never rendered by the
+  web UI and the file must remain outside Git.
 - The connected PostgreSQL schema is synchronized and the synthetic IT seed is
   present. The user-authorized database command was
   `npx prisma db push --schema .\\prisma\\schema.prisma`.
 - Git is on branch `main` with remote
-  `https://github.com/ltrungg/GFT-TEST.git`. The implementation and final
-  handoff updates are published to `origin/main`; verify the current tip with
-  `git ls-remote origin refs/heads/main` at the start of a later session.
+  `https://github.com/ltrungg/GFT-TEST.git`; the current UI/performance patch
+  is still uncommitted. Stage only repository-safe files. Never stage
+  `Account.txt`, `.env`, `info.txt`, or `.vercel`.
 - Vercel project `fitlance` is linked to the GitHub repository and deploys the
   `main` branch. The verified production demo is
   `https://fitlance-sigma.vercel.app`.
@@ -42,7 +47,8 @@ current or pending work here; move completed work to `AI_SESSION.md`.
 - A seeded job and synthetic profile complete the end-to-end flow locally.
 - Invalid provider output fails Zod validation and produces a visible error.
 - Scores and matching explanations are derived by the deterministic engine.
-- No credential value is committed, logged, or placed in client-side code.
+- No credential value is newly committed, logged, or placed in client-side
+  code; the external account sheet, `.env`, and `info.txt` are ignored.
 - README, run guide, architecture, design notes, and this handoff describe the
   same current implementation.
 - Live smoke checks cover login/logout, ownership, role denial, job/profile
@@ -61,17 +67,21 @@ current or pending work here; move completed work to `AI_SESSION.md`.
   implementation surfaces this error and the smoke audit used one bounded
   retry.
 - Prisma `db push` is not a substitute for reviewed production migrations.
-- Seed demo passwords are synthetic and must be replaced or disabled for any
-  deployed environment.
+- Seed demo passwords are synthetic, stored outside the repository, and must
+  be replaced or disabled for any deployed environment.
+- Earlier published history may contain the old synthetic demo values from
+  before this secret-safe patch. Do not rewrite history without explicit user
+  approval; rotate any exposed credentials before real use.
 
 ## Next-Session Handoff
 
-1. Verify the published `main` tip, clean worktree, and live Vercel health
-   endpoint before new feature work.
+1. Verify the pushed `main` tip, clean worktree, and Vercel deployment status;
+   check `/`, `/login`, and `/api/health`.
 2. Rotate database and Gemini credentials, then replace the values in Vercel
-   Production without recording them in the repository.
+   Production and the local ignored `.env` without recording them in the
+   repository.
 3. Add raw CV retention/deletion, request rate limiting, CSRF protections, and
-   production migration workflow.
+   a reviewed production migration workflow.
 4. Add registration/password reset only after the core authorization tests are
    extended.
 5. Improve Gemini error/retry handling and add integration coverage around the

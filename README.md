@@ -83,7 +83,7 @@ The health endpoint is available at `GET /api/health` and reports the
 
 ## Demo flow
 
-1. Sign in at `/login` with a seeded demo account.
+1. Sign in at `/login` with a seeded demo account from the local account sheet.
 2. As a customer, create a job at `/jobs/create`; FitLance normalizes it,
    persists it, calculates matches, and opens the ranking.
 3. As a freelancer, create or update a profile at `/freelancers/create` by
@@ -91,18 +91,10 @@ The health endpoint is available at `GET /api/health` and reports the
 4. Open a match detail page to inspect the deterministic score, reasons, gaps,
    and roadmap generation.
 
-Synthetic demo accounts:
-
-| Role | Email | Password |
-| --- | --- | --- |
-| Customer | `customer@fitlance.local` | `Customer123!` |
-| Freelancer | `minhanh@fitlance.local` | `Freelancer123!` |
-| Freelancer | `quanghuy@fitlance.local` | `Freelancer123!` |
-| Admin | `admin@fitlance.local` | `Admin123!` |
-
-These credentials are for synthetic testing only. They are available in the
-current GFT demo deployment; replace or disable them before using the
-application with real users or data.
+Synthetic demo account credentials are stored in the local file
+`..\Account.txt` outside the repository. They are not rendered by the web
+application. Replace or disable them before using the application with real
+users or data.
 
 ## UI routes
 

@@ -1,3 +1,5 @@
+import { existsSync, readFileSync } from "node:fs";
+import { isAbsolute, resolve } from "node:path";
 import { Prisma, UserRole, PrismaClient } from "@prisma/client";
 import jobFixture from "../data/seed/job-fullstack.json";
 import freelancerFixture from "../data/seed/freelancer-fullstack.json";
@@ -10,12 +12,59 @@ import { calculateMatch } from "../src/lib/matching/match-engine";
 
 const prisma = new PrismaClient();
 
-const users = [
-  { id: "user-admin", email: "admin@fitlance.local", name: "FitLance Admin", role: UserRole.ADMIN, password: "Admin123!" },
-  { id: "user-customer-demo", email: "customer@fitlance.local", name: "Demo Customer", role: UserRole.CUSTOMER, password: "Customer123!" },
-  { id: "user-freelancer-minh-anh", email: "minhanh@fitlance.local", name: "Nguyen Minh Anh", role: UserRole.FREELANCER, password: "Freelancer123!" },
-  { id: "user-freelancer-quang-huy", email: "quanghuy@fitlance.local", name: "Tran Quang Huy", role: UserRole.FREELANCER, password: "Freelancer123!" }
-];
+type SeedAccount = {
+  id: string;
+  email: string;
+  name: string;
+  role: UserRole;
+  password: string;
+};
+
+function accountFilePath(): string {
+  const configured = process.env.FITLANCE_ACCOUNT_FILE;
+  if (!configured) {
+    return resolve(process.cwd(), "..", "Account.txt");
+  }
+  return isAbsolute(configured) ? configured : resolve(process.cwd(), configured);
+}
+
+function readSeedAccounts(): SeedAccount[] {
+  const filePath = accountFilePath();
+  if (!existsSync(filePath)) {
+    throw new Error(`Missing local seed account file: ${filePath}`);
+  }
+
+  const sections = new Map<string, Record<string, string>>();
+  let current: Record<string, string> | undefined;
+  for (const rawLine of readFileSync(filePath, "utf8").split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith("#")) continue;
+    const section = line.match(/^\[([^\]]+)\]$/);
+    if (section) {
+      current = {};
+      sections.set(section[1], current);
+      continue;
+    }
+    const entry = line.match(/^([A-Za-z][A-Za-z0-9_-]*)\s*=\s*(.*)$/);
+    if (entry && current) {
+      current[entry[1]] = entry[2].trim();
+    }
+  }
+
+  return [...sections.entries()].map(([section, account]) => {
+    const id = account.id;
+    const email = account.email;
+    const name = account.name;
+    const password = account.password;
+    const role = account.role as UserRole;
+    if (!id || !email || !name || !password || !Object.values(UserRole).includes(role)) {
+      throw new Error(`Invalid seed account section: ${section}`);
+    }
+    return { id, email, name, password, role };
+  });
+}
+
+const users = readSeedAccounts();
 
 function slugify(value: string): string {
   return value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");

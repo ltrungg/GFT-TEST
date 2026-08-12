@@ -7,6 +7,7 @@ import { recalculateMatchesAction } from "@/lib/mvp/actions";
 import { getJobWithMatches } from "@/lib/mvp/service";
 import { formatBudget, matchLabel, readFreelancerProfile, readJobProfile } from "@/lib/mvp/view-models";
 import type { MatchResult } from "@/features/matching/domain/types";
+import { PendingSubmitButton } from "@/components/pending-submit-button";
 
 type JobMatchesPageProps = {
   params: Promise<{ jobId: string }>;
@@ -42,7 +43,7 @@ export default async function JobMatchesPage({ params }: JobMatchesPageProps) {
 
         <section className="ranking-toolbar">
           <div><span className="section-kicker">RANKED FREELANCERS</span><h2 className="section-title section-title-small">The best evidence rises to the top.</h2></div>
-          <form action={recalculateMatchesAction}><input type="hidden" name="jobId" value={job.id} /><button className="button button-secondary button-small" type="submit">Recalculate matches</button></form>
+          <form action={recalculateMatchesAction}><input type="hidden" name="jobId" value={job.id} /><PendingSubmitButton className="button button-secondary button-small" idleLabel="Recalculate matches" pendingLabel="Recalculating..." /></form>
         </section>
 
         {job.matches.length === 0 ? (

@@ -34,6 +34,10 @@ any process or tab.
     `https://github.com/ltrungg/GFT-TEST.git` and has a live production demo at
     `https://fitlance-sigma.vercel.app`. Until the exposed credentials are
     rotated, this deployment is restricted to synthetic test data.
+12. Synthetic seed account values live only in the external
+    `C:\Users\ADMIN\Desktop\cv\GFT\Account.txt` file. Never stage, commit,
+    render, log, or copy that file's values into the repository. The seed
+    loader may use `FITLANCE_ACCOUNT_FILE` for a different local path.
 
 ## Security Boundaries
 
@@ -41,6 +45,8 @@ any process or tab.
   placeholders only.
 - `GEMINI_API_KEY` is server-only. It must not be placed in client-side code or
   `NEXT_PUBLIC_*` variables.
+- `Account.txt`, `.env`, `info.txt`, and `.vercel/project.json` must remain
+  untracked; verify with `git ls-files` and `git check-ignore` before commit.
 - Session cookies are HttpOnly; only hashed session tokens belong in the
   database.
 - Raw CV text is currently retained in `FreelancerProfile.rawText` for the MVP.

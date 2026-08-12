@@ -12,7 +12,7 @@ export default async function FreelancersPage() {
   const user = await requireUser("/freelancers");
   const profiles = await listProfilesForUser(user);
   const canCreate = user.role === UserRole.FREELANCER || user.role === UserRole.ADMIN;
-  const evidenceCount = profiles.filter((profile) => Boolean(profile.rawText || profile.normalizedData)).length;
+  const evidenceCount = profiles.filter((profile) => Boolean(profile.normalizedData)).length;
 
   return (
     <div className="app-frame">

@@ -28,6 +28,21 @@ html {
   scroll-behavior: smooth;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 body {
   margin: 0;
   background: var(--paper);
@@ -73,6 +88,23 @@ h3 {
 .app-frame {
   min-height: 100vh;
   background: var(--paper);
+}
+
+.app-frame > main,
+.app-frame > .hero-section,
+.app-frame > .content-width {
+  animation: page-enter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .content-width,
@@ -212,6 +244,20 @@ h3 {
   cursor: wait;
   opacity: 0.62;
   transform: none;
+}
+
+.button-spinner {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 720ms linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }
 
 .button-small {
@@ -651,6 +697,10 @@ h3 {
   gap: 16px;
 }
 
+.auth-form .button-submit {
+  margin-top: 8px;
+}
+
 .auth-form label {
   display: grid;
   gap: 8px;
@@ -681,29 +731,6 @@ h3 {
   font-size: 0.78rem;
   font-weight: 700;
   line-height: 1.5;
-}
-
-.demo-accounts {
-  display: grid;
-  gap: 7px;
-  margin-top: 27px;
-  border-top: 1px solid var(--line);
-  padding-top: 21px;
-}
-
-.demo-accounts p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.73rem;
-  line-height: 1.5;
-}
-
-.demo-accounts code {
-  border-radius: 5px;
-  padding: 2px 4px;
-  background: #f1f6f8;
-  color: var(--ink);
-  font-size: 0.7rem;
 }
 
 .permission-alert {
@@ -1284,6 +1311,13 @@ h3 {
   font-weight: 700;
 }
 
+.loading-steps span {
+  animation: loading-step-in 420ms ease both;
+}
+
+.loading-steps span:nth-child(2) { animation-delay: 120ms; }
+.loading-steps span:nth-child(3) { animation-delay: 240ms; }
+
 .loading-steps span::before {
   content: "";
   display: inline-block;
@@ -1306,6 +1340,75 @@ h3 {
 @keyframes pulse-dot {
   from { opacity: 0.35; transform: scale(0.8); }
   to { opacity: 1; transform: scale(1.1); }
+}
+
+/* Keep route transitions visual without adding a client-side animation package. */
+.route-loading {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 12% 25%, rgba(206, 236, 249, 0.65), transparent 27rem),
+    var(--mist);
+}
+
+.loading-header {
+  background: rgba(255, 255, 255, 0.88);
+}
+
+.loading-shell {
+  animation: none !important;
+}
+
+.loading-brand,
+.loading-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.loading-nav { gap: 26px; }
+
+.skeleton {
+  display: block;
+  overflow: hidden;
+  position: relative;
+  border-radius: 8px;
+  background: #eaf2f5;
+}
+
+.skeleton::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.7) 50%, transparent 80%);
+  content: "";
+  transform: translateX(-100%);
+  animation: skeleton-shimmer 1.35s ease-in-out infinite;
+}
+
+.skeleton-mark { width: 34px; height: 34px; border-radius: 50%; }
+.skeleton-word { width: 84px; height: 13px; }
+.skeleton-nav-item { width: 42px; height: 10px; }
+.skeleton-nav-wide { width: 78px; }
+.skeleton-button { width: 76px; height: 34px; }
+.skeleton-kicker { width: 102px; height: 10px; }
+.skeleton-title { width: min(520px, 75%); height: 54px; margin-top: 20px; }
+.skeleton-copy { width: min(440px, 65%); height: 16px; margin-top: 16px; }
+
+.loading-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 44px;
+}
+
+.skeleton-card { min-height: 190px; }
+
+@keyframes skeleton-shimmer {
+  to { transform: translateX(100%); }
+}
+
+@keyframes loading-step-in {
+  from { opacity: 0.25; transform: translateX(-4px); }
+  to { opacity: 1; transform: translateX(0); }
 }
 
 .analysis-actions {
@@ -1842,6 +1945,13 @@ h3 {
     padding-top: 12px;
     font-size: 0.78rem;
   }
+
+  .loading-nav { display: none; }
+
+  .loading-grid { grid-template-columns: 1fr; }
+
+  .skeleton-title { width: 92%; }
+  .skeleton-copy { width: 82%; }
 
   .hero-grid {
     gap: 40px;

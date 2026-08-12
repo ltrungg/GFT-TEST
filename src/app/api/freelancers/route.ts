@@ -12,9 +12,7 @@ export async function GET() {
     return NextResponse.json({ error: "Authentication required." }, { status: 401 });
   }
   const profiles = await listProfilesForUser(user);
-  return NextResponse.json({
-    profiles: profiles.map(({ rawText: _rawText, ...profile }) => profile)
-  });
+  return NextResponse.json({ profiles });
 }
 
 export async function POST(request: Request) {

@@ -48,6 +48,13 @@ The provider uses Gemini only when `GEMINI_API_KEY` is configured, with
 Otherwise it uses the deterministic fallback provider. The language model never
 owns the numeric score, matched skills, missing skills, or score explanation.
 
+The current UI performance boundary uses `src/app/loading.tsx` for App Router
+transitions and `src/components/pending-submit-button.tsx` for server-action
+submission feedback. It uses CSS animations only, honors reduced-motion
+preferences, memoizes the current-user lookup per render, and projects only
+the fields needed by list/detail/API consumers. `rawText` remains persisted for
+the MVP but is not selected in common profile or match responses.
+
 ## Current boundaries
 
 - `src/app` owns route composition, forms, redirects, loading states, and
@@ -62,6 +69,9 @@ owns the numeric score, matched skills, missing skills, or score explanation.
 - `src/lib/mvp` owns use-case orchestration, persistence, and ownership checks.
 - `prisma/schema.prisma` owns users, sessions, skills, jobs, profiles, matches,
   and roadmaps.
+- `prisma/seed.ts` owns synthetic fixture synchronization and reads seed account
+  values from an external ignored account sheet; it never defines credentials
+  inline in the repository.
 
 ## Current API surface
 

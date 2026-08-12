@@ -77,14 +77,10 @@ npm run db:seed
 3. Use a freelancer account to upload a PDF CV or paste profile text.
 4. Open a match detail page and generate the skill-gap roadmap.
 
-Seeded accounts are synthetic local test accounts:
-
-```text
-customer@fitlance.local / Customer123!
-minhanh@fitlance.local / Freelancer123!
-quanghuy@fitlance.local / Freelancer123!
-admin@fitlance.local / Admin123!
-```
+Seeded account credentials are stored in the local file
+`..\Account.txt` outside the repository and are never rendered by the web
+application. Keep that file private and replace the synthetic accounts before
+using real users or data.
 
 ## Runtime boundaries
 

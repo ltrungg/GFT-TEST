@@ -5,6 +5,86 @@ a raw activity log or a place for unsupported guesses.
 
 ## Verified Findings
 
+### Finding: FitLance UI Loading and Query Optimization Patch Is Validated
+
+Status: Verified
+
+Date: 2026-08-12
+
+Scope: Next.js UI responsiveness, session lookup, Prisma projections, and API
+response boundaries
+
+Finding:
+
+The working tree adds route-level skeleton loading, native pending-submit
+feedback with accessible busy state, page-enter/loading-step animations, and
+`prefers-reduced-motion` support without adding an animation dependency. The
+session lookup is request-memoized with React `cache()`. High-volume list,
+match, and mutation paths use explicit Prisma `select` projections, and
+`rawText` is excluded from list/detail/API response data.
+
+Evidence:
+
+- `src/app/loading.tsx` and `src/components/pending-submit-button.tsx` contain
+  the loading UI primitives.
+- `src/app/globals.css` contains the page-enter, spinner, shimmer, staggered
+  loading-step, responsive, and reduced-motion rules.
+- `src/lib/auth/session.ts` exports a cached `getCurrentUser()`.
+- `src/lib/mvp/service.ts` and the affected API routes use explicit projections;
+  `rawText` is not selected for public profile/match data.
+- `npm run typecheck`, `npm run test -- --run`, and `npm run build` passed on
+  2026-08-12. The build reported approximately 103 kB shared First Load JS.
+
+Implications:
+
+The demo gives immediate visual feedback during server actions and avoids
+shipping a client animation library or unnecessary CV text in common reads.
+
+Open questions:
+
+- Browser-level performance and visual regression budgets remain Unknown.
+
+### Finding: Seed Accounts Are External and Secret-Safe for Git
+
+Status: Verified
+
+Date: 2026-08-12
+
+Scope: `prisma/seed.ts`, local account file, and Git ignore boundary
+
+Finding:
+
+Synthetic seed accounts are read from the external file
+`C:\Users\ADMIN\Desktop\cv\GFT\Account.txt` by default. A relative or
+absolute `FITLANCE_ACCOUNT_FILE` override is supported. The application does
+not render the account values, and the account file is ignored by Git.
+
+Evidence:
+
+- `prisma/seed.ts` parses INI-style sections and hashes the password values
+  before persistence; it does not contain literal account credentials.
+- `src/app/login/page.tsx` and `src/app/login/login-form.tsx` contain generic
+  login copy and no demo credential panel.
+- `README.md` and `HUONGDAN.md` refer to the external account sheet without
+  copying its values.
+- `git ls-files .env info.txt Account.txt .vercel/project.json` returned no
+  tracked paths, and `git check-ignore` confirmed each repository-local secret
+  path is ignored.
+- `npm run db:seed` passed and reported 4 users, 40 skills, 10 jobs, and 12
+  profiles on the synthetic database.
+
+Implications:
+
+Future commits can include the seed loader and documentation without adding
+the local account sheet or environment values to the repository. Older
+published history may still contain synthetic values and must not be treated
+as clean credential history; rotate exposed credentials before real use.
+
+Open questions:
+
+- Credential rotation and removal of old values from Git history require an
+  explicit operational decision and are not performed by this patch.
+
 ### Finding: FitLance Is Linked to Vercel and Deployed to Production
 
 Status: Verified

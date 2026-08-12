@@ -4,6 +4,72 @@ This file records completed work and durable session context in reverse
 chronological order. It is not a substitute for Git history; focus on intent,
 decisions, verification, failures, and handoff value.
 
+## 2026-08-12T16:59:59+07:00 - Checkpoint: Optimize FitLance UI and Protect Seed Accounts
+
+### Current Objective
+
+Complete the requested FitLance loading/animation and performance improvements,
+keep account credentials outside the website and Git, publish the safe source
+changes, and verify the resulting Vercel deployment.
+
+### Work Completed So Far
+
+- Added `src/app/loading.tsx` with a route-level skeleton screen and
+  `src/components/pending-submit-button.tsx` with native pending state,
+  spinner, and `aria-busy` feedback.
+- Added page-enter, shimmer, staggered loading-step, spinner, responsive, and
+  `prefers-reduced-motion` CSS in `src/app/globals.css`.
+- Memoized `getCurrentUser()` with React `cache()` and narrowed Prisma/API
+  projections in the MVP services and routes; common profile and match reads no
+  longer select `rawText`.
+- Removed account/password hints from the login UI and dashboard. Added
+  `.gitignore` rules for `Account.txt` and `**/Account.txt`.
+- Created the external synthetic account sheet at
+  `C:\Users\ADMIN\Desktop\cv\GFT\Account.txt`; its values were not printed.
+- Changed `prisma/seed.ts` to parse that external sheet or a configured
+  `FITLANCE_ACCOUNT_FILE` path and hash passwords before persistence.
+
+### Files Left With Uncommitted Changes
+
+`.gitignore`, `README.md`, `HUONGDAN.md`, `prisma/seed.ts`, the affected files
+under `src/app/`, `src/components/pending-submit-button.tsx`,
+`src/lib/auth/session.ts`, and `src/lib/mvp/service.ts`.
+
+### Verification So Far
+
+- `npm run typecheck`: passed.
+- `npm run test -- --run`: passed, 4 test files and 6 tests.
+- `npx prisma validate --schema .\\prisma\\schema.prisma`: passed.
+- `npm run build`: passed; Next.js 15.5.23 reported approximately 103 kB
+  shared First Load JS.
+- `npm run db:seed`: passed; reported 4 users, 40 skills, 10 jobs, and 12
+  profiles.
+- `git diff --check`: passed.
+- `git ls-files .env info.txt Account.txt .vercel/project.json`: returned no
+  tracked secret paths. Repository-local secret paths are ignored.
+- Port `3000` remains listening under PID `13872`; it was not closed or
+  modified.
+
+### Errors, Risks, and Unknowns
+
+- An initial combined ignore check failed because Git rejects the external
+  `..\\Account.txt` path as outside the repository; independent repository-local
+  checks passed afterward.
+- Older published Git history may contain the previous synthetic credential
+  values. No history rewrite is authorized; rotate exposed database/Gemini
+  credentials before real use.
+- Browser-level performance and visual regression budgets remain Unknown.
+
+### Exact Next Action
+
+Re-read the updated handoff documents, stage only the intended repository files,
+inspect the staged diff for secret values, commit and push `main`, then wait for
+and verify the GitHub-triggered Vercel deployment and `/`, `/login`, and
+`/api/health`.
+
+`docs/ai/RULES.md` was reviewed and remains accurate; no content change was
+needed.
+
 ## 2026-08-12T15:46:11+07:00 - Connect FitLance to Vercel and Deploy Production
 
 ### Goal

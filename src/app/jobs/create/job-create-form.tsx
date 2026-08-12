@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { createJobAction, type MvpActionState } from "@/lib/mvp/actions";
+import { PendingSubmitButton } from "@/components/pending-submit-button";
 
 const initialState: MvpActionState = {};
 
@@ -45,9 +46,11 @@ export function JobCreateForm() {
           </label>
         </div>
         {state.error && <p className="form-error" role="alert">{state.error}</p>}
-        <button className="button button-primary button-submit" type="submit" disabled={pending}>
-          {pending ? "Analyzing, matching and saving..." : "Analyze, save and find matches"}
-        </button>
+        <PendingSubmitButton
+          className="button button-primary button-submit"
+          idleLabel="Analyze, save and find matches"
+          pendingLabel="Analyzing, matching and saving..."
+        />
         {pending && <div className="loading-steps" aria-live="polite"><span>Normalizing IT requirements</span><span>Validating structured job data</span><span>Calculating deterministic matches</span></div>}
       </form>
 

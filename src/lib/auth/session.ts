@@ -1,5 +1,6 @@
 import { createHash, randomBytes } from "node:crypto";
 import { cookies } from "next/headers";
+import { cache } from "react";
 import { db } from "@/lib/db";
 
 export const SESSION_COOKIE = "fitlance_session";
@@ -66,7 +67,9 @@ export async function destroySession(): Promise<void> {
   cookieStore.delete(SESSION_COOKIE);
 }
 
-export async function getCurrentUser(): Promise<AuthenticatedUser | null> {
+// Page and shared-header guards often ask for the same session in one render.
+// React request memoization avoids a duplicate database round trip.
+export const getCurrentUser = cache(async (): Promise<AuthenticatedUser | null> => {
   const cookieStore = await cookies();
   const token = cookieStore.get(SESSION_COOKIE)?.value;
   if (!token) {
@@ -86,4 +89,4 @@ export async function getCurrentUser(): Promise<AuthenticatedUser | null> {
   }
 
   return session.user;
-}
+});

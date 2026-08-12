@@ -17,15 +17,9 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
           <div className="auth-card-heading">
             <span className="eyebrow-pill">FitLance workspace</span>
             <h1>Sign in to continue.</h1>
-            <p>Choose a role account to test the matching workflow and permissions.</p>
+            <p>Enter your workspace credentials to continue the matching workflow.</p>
           </div>
           <LoginForm nextPath={params.next} />
-          <div className="demo-accounts">
-            <span className="section-kicker">DEMO ACCOUNTS</span>
-            <p><strong>Customer:</strong> customer@fitlance.local / <code>Customer123!</code></p>
-            <p><strong>Freelancer:</strong> freelancer@fitlance.local / <code>Freelancer123!</code></p>
-            <p><strong>Admin:</strong> admin@fitlance.local / <code>Admin123!</code></p>
-          </div>
         </section>
       </main>
       <SiteFooter />

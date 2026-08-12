@@ -8,7 +8,7 @@ entry before relying on it when files may have moved or been regenerated.
 | Item | Location | Type | Status | Notes |
 | --- | --- | --- | --- | --- |
 | Workspace/Git root | `.` | Canonical | Verified | Repository root on branch `main`; the current published tip is resolved with `git ls-remote origin refs/heads/main` at session close. |
-| Human introduction | `README.md` | Canonical | Verified | FitLance product overview, setup, demo accounts, routes, and limitations. |
+| Human introduction | `README.md` | Canonical | Verified | FitLance product overview, setup, demo flow, routes, and limitations. |
 | Local run guide | `HUONGDAN.md` | Canonical | Verified | Environment, Prisma, seed, demo, and security instructions. |
 | License | `LICENSE` | Canonical | Verified | MIT License for FitLance. |
 | Agent entry point | `AGENTS.md` | Canonical | Verified | Mandatory workflow for compatible agents. |
@@ -25,11 +25,12 @@ entry before relying on it when files may have moved or been regenerated.
 | Critical constraints | `docs/ai/IMPORTANT.md` | Canonical | Verified | Active project-wide boundaries. |
 | Local configuration notes | `info.txt` | Temporary | Sensitive | Contains exposed credential material; ignored by Git and must not be copied or printed. |
 | Local environment | `.env` | Temporary | Sensitive | Contains local database/API configuration; ignored by Git and must never be committed or logged. |
+| Local seed account sheet | `C:\Users\ADMIN\Desktop\cv\GFT\Account.txt` | External | Sensitive | Synthetic seed account values used by `prisma/seed.ts`; outside the repository, ignored by Git, and never rendered by the web application. |
 | Application manifest | `package.json` | Canonical | Verified | FitLance scripts and dependency declarations. |
 | Dependency lockfile | `package-lock.json` | Generated | Verified | Reproducible npm dependency lockfile. |
 | Web application | `src/` | Canonical | Verified | Next.js pages/API routes, auth, AI providers, PDF boundary, matching, and MVP services. |
 | Database schema | `prisma/schema.prisma` | Canonical | Verified | PostgreSQL models for users, sessions, skills, jobs, profiles, matches, and roadmaps. |
-| Database seed | `prisma/seed.ts` | Canonical | Verified | Upserts synthetic accounts, skill catalog, jobs, profiles, matches, and fallback roadmaps. |
+| Database seed | `prisma/seed.ts` | Canonical | Verified | Upserts synthetic accounts loaded from `FITLANCE_ACCOUNT_FILE` or the external account sheet, plus skills, jobs, profiles, matches, and fallback roadmaps. |
 | Synthetic fixtures | `data/seed/` | Canonical | Verified | Non-sensitive IT job and freelancer JSON for local testing. |
 | Installed dependencies | `node_modules/` | Generated | Verified | Local install output; ignored and safe to recreate. |
 | Next build output | `.next/` | Generated | Verified | Created by `npm run build`; ignored and safe to recreate. |

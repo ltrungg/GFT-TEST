@@ -18,9 +18,7 @@ export async function GET(_request: Request, { params }: RouteContext) {
     if (!job) {
       return NextResponse.json({ error: "Job not found." }, { status: 404 });
     }
-    return NextResponse.json({
-      job: { ...job, matches: job.matches.map((match) => ({ ...match, freelancer: { ...match.freelancer, rawText: undefined } })) }
-    });
+    return NextResponse.json({ job });
   } catch (error) {
     return NextResponse.json({ error: error instanceof Error ? error.message : "Forbidden." }, { status: 403 });
   }

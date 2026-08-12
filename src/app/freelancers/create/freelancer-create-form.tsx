@@ -2,6 +2,7 @@
 
 import { ChangeEvent, useActionState, useState } from "react";
 import { createFreelancerAction, type MvpActionState } from "@/lib/mvp/actions";
+import { PendingSubmitButton } from "@/components/pending-submit-button";
 
 type InputMode = "upload" | "paste";
 const initialState: MvpActionState = {};
@@ -42,9 +43,11 @@ export function FreelancerCreateForm() {
         )}
         <p className="form-hint">The API validates extracted JSON before saving it. No portfolio crawling is performed.</p>
         {state.error && <p className="form-error" role="alert">{state.error}</p>}
-        <button className="button button-primary button-submit" type="submit" disabled={pending}>
-          {pending ? "Reading, analyzing and saving..." : "Analyze and save profile"}
-        </button>
+        <PendingSubmitButton
+          className="button button-primary button-submit"
+          idleLabel="Analyze and save profile"
+          pendingLabel="Reading, analyzing and saving..."
+        />
         {pending && <div className="loading-steps" aria-live="polite"><span>Reading source content</span><span>Extracting skill evidence</span><span>Validating profile JSON</span></div>}
       </form>
 
