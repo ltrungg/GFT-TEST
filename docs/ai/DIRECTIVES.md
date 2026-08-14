@@ -21,8 +21,11 @@ current or pending work here; move completed work to `AI_SESSION.md`.
 - The connected PostgreSQL schema is synchronized and the synthetic IT seed is
   present. The user-authorized database command was
   `npx prisma db push --schema .\\prisma\\schema.prisma`.
-- Vercel production deployment `dpl_E1KfMeCe5yAKn4hzaDzQRR3ieHie` is `Ready`
-  and aliased at `https://fitlance-sigma.vercel.app`.
+- Vercel project `fitlance` still exists, but its GitHub integration was
+  disconnected on 2026-08-14 with
+  `npx --yes vercel git disconnect --scope le-trungs-projects-df4775cd --yes`.
+  Automatic GitHub deployments are disabled; the existing production alias at
+  `https://fitlance-sigma.vercel.app` remains live and was not deleted.
 - The Vercel deployment is a synthetic GFT demo only until the database and
   Gemini credentials are rotated; do not add real CVs or user data.
 - The test window ends at `2026-08-15T23:59:00+07:00`.
@@ -73,12 +76,14 @@ current or pending work here; move completed work to `AI_SESSION.md`.
 
 ## Next-Session Handoff
 
-1. Rotate database and Gemini credentials, then replace the values in Vercel
+1. Do not reconnect GitHub or delete the Vercel project/deployments unless the
+   user explicitly requests that stronger action.
+2. Rotate database and Gemini credentials, then replace the values in Vercel
    Production and the local ignored `.env` without recording them in the
    repository.
-2. Add raw CV retention/deletion, request rate limiting, CSRF protections, and
+3. Add raw CV retention/deletion, request rate limiting, CSRF protections, and
    a reviewed production migration workflow.
-3. Add registration/password reset only after the core authorization tests are
+4. Add registration/password reset only after the core authorization tests are
    extended.
-4. Improve Gemini error/retry handling and add integration coverage around the
+5. Improve Gemini error/retry handling and add integration coverage around the
    provider boundary.

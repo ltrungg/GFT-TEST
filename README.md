@@ -43,8 +43,10 @@ local run guide. See `design.md` for the route map and visual reference notes.
 ## Deployed demo
 
 The current production demo is available at
-<https://fitlance-sigma.vercel.app>. The Vercel project `fitlance` is connected
-to `https://github.com/ltrungg/GFT-TEST.git` and deploys from `main`.
+<https://fitlance-sigma.vercel.app>. The Vercel project `fitlance` remains in
+the `le-trungs-projects-df4775cd` scope, but its GitHub integration is
+currently disconnected, so pushes to `main` no longer trigger automatic
+deployments. The existing production deployment was not deleted.
 
 This deployment is for the GFT test window and synthetic data only. The
 database and Gemini credentials used for the deployment originated from local

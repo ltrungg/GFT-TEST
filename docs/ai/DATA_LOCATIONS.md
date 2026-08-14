@@ -43,12 +43,12 @@ entry before relying on it when files may have moved or been regenerated.
   `git ls-remote origin refs/heads/main` to resolve the current tip because
   this value changes whenever the repository is updated.
 - Vercel project: `fitlance` in the `le-trungs-projects-df4775cd` scope.
-  Status: Verified and connected to the GitHub remote above; the project uses
-  the Next.js framework preset and deploys from `main`.
+  Status: Verified; the project uses the Next.js framework preset, but the
+  GitHub integration was disconnected on 2026-08-14, so `main` no longer
+  triggers automatic deployments.
 - Vercel production deployment: `https://fitlance-sigma.vercel.app`.
-  Status: Verified and live; deployment ID
-  `dpl_5e4LMTWE18pguwfxFRo58TDAPoVS` returned HTTP 200 for `/` and
-  `/api/health` during the 2026-08-12 deployment check.
+  Status: Verified and still live after the disconnect; `GET /api/health`
+  returned HTTP 200 on 2026-08-14. Existing deployments were not deleted.
 - Supabase-hosted PostgreSQL configured through local `.env`.
   Status: Verified by `npx prisma db push` and a Prisma count query; secret
   values are intentionally not recorded here.

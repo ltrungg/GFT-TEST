@@ -4,6 +4,52 @@ This file records completed work and durable session context in reverse
 chronological order. It is not a substitute for Git history; focus on intent,
 decisions, verification, failures, and handoff value.
 
+## 2026-08-14T21:07:28+07:00 - Disable Automatic Vercel Deployments
+
+### Goal
+
+Stop the FitLance project from deploying automatically when the GitHub
+repository changes, while preserving the existing project and production
+deployment unless the user explicitly requests deletion.
+
+### Work Completed
+
+- Disconnected the Vercel GitHub integration for project `fitlance` in scope
+  `le-trungs-projects-df4775cd` with
+  `npx --yes vercel git disconnect --scope le-trungs-projects-df4775cd --yes`.
+- Did not delete the Vercel project, any deployment, the database, or secrets.
+- Updated the README, run guide, and project-memory deployment records so they
+  distinguish disabled automatic deploys from an offline or deleted website.
+
+### Verification
+
+- The disconnect command returned `Disconnected ltrungg/GFT-TEST.`
+- `npx --yes vercel project inspect fitlance --scope
+  le-trungs-projects-df4775cd` still found the Vercel project.
+- `npx --yes vercel ls fitlance --scope le-trungs-projects-df4775cd` listed the
+  existing deployments, including four `Ready` Production deployments and one
+  prior `Error`; no deletion command was run.
+- `GET https://fitlance-sigma.vercel.app/api/health` returned HTTP 200 with
+  `FitLance`, `ok`, and `mvp-runtime` after the disconnect.
+- `git status --short --branch` was clean before the documentation-only edits.
+- The local server on port `3000` under PID `13872` remains protected and was
+  not closed or modified.
+
+### Risks and Remaining Work
+
+- The production URL remains reachable; this action only disables the GitHub
+  automatic deployment trigger.
+- Manual Vercel deployment remains possible for an authorized operator.
+- Taking the website fully offline or deleting the project/deployments requires
+  a separate explicit user request.
+
+### Exact Next Action
+
+Do not reconnect GitHub or delete Vercel resources unless the user specifies
+that stronger scope. If deployment should be taken fully offline, clarify
+whether to delete the production deployment, remove its production alias, or
+delete the entire Vercel project.
+
 ## 2026-08-12T17:15:00+07:00 - Complete FitLance UI Optimization Delivery
 
 ### Goal

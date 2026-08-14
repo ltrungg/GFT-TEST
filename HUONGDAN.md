@@ -31,12 +31,13 @@ The current Vercel production deployment is available at:
 
 <https://fitlance-sigma.vercel.app>
 
-Project `fitlance` is connected to the GitHub repository
-`https://github.com/ltrungg/GFT-TEST.git` with `main` as the deployment branch.
-Vercel is configured with the Next.js framework preset and the server-side
-Production environment variables listed below. Treat this deployment as a
-synthetic GFT demo until the exposed database and Gemini credentials are
-rotated.
+Project `fitlance` remains configured with the Next.js framework preset, but
+the GitHub integration for `https://github.com/ltrungg/GFT-TEST.git` was
+disconnected on 2026-08-14. Pushes to `main` no longer trigger automatic
+deployments. The existing deployment and project were not deleted, and manual
+Vercel deployments remain possible for an authorized operator. Treat this
+deployment as a synthetic GFT demo until the exposed database and Gemini
+credentials are rotated.
 
 ## Environment
 

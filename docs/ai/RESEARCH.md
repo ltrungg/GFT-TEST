@@ -85,9 +85,47 @@ Open questions:
 - Credential rotation and removal of old values from Git history require an
   explicit operational decision and are not performed by this patch.
 
-### Finding: FitLance Is Linked to Vercel and Deployed to Production
+### Finding: GitHub-Triggered Vercel Deployments Are Disabled
 
 Status: Verified
+
+Date: 2026-08-14
+
+Scope: Vercel project integration and production deployment lifecycle
+
+Finding:
+
+The `fitlance` Vercel project remains available, but its GitHub integration is
+disconnected. New pushes to `main` therefore do not trigger automatic Vercel
+deployments. The existing production project and deployment were not deleted.
+
+Evidence:
+
+- `npx --yes vercel git disconnect --scope le-trungs-projects-df4775cd --yes`
+  returned `Disconnected ltrungg/GFT-TEST.`
+- `npx --yes vercel project inspect fitlance --scope
+  le-trungs-projects-df4775cd` still found project ID
+  `prj_GwIIv6FQZXCbdxBceUJOEz3Md65O`.
+- `npx --yes vercel ls fitlance --scope le-trungs-projects-df4775cd` listed
+  the existing deployments, including four `Ready` Production deployments;
+  no deletion command was run.
+- `GET https://fitlance-sigma.vercel.app/api/health` returned HTTP 200 with
+  `FitLance`, `ok`, and `mvp-runtime` after the disconnect.
+
+Implications:
+
+The GitHub-to-Vercel automatic deployment trigger is off, while the current
+production URL remains reachable. Reconnecting GitHub, deleting deployments,
+or deleting the project are separate operations and require explicit scope.
+
+Open questions:
+
+- Whether the user also wants the existing production URL taken offline is
+  Unknown; no deployment or project deletion was performed.
+
+### Finding: FitLance Was Linked to Vercel and Deployed to Production
+
+Status: Verified historical state
 
 Date: 2026-08-12
 
@@ -95,10 +133,11 @@ Scope: Vercel project configuration and production runtime
 
 Finding:
 
-The `fitlance` Vercel project is connected to the GitHub repository
-`https://github.com/ltrungg/GFT-TEST.git` and deploys the `main` branch with the
-Next.js framework preset. The production deployment is live at
-`https://fitlance-sigma.vercel.app`.
+At the time of this finding, the `fitlance` Vercel project was connected to the
+GitHub repository `https://github.com/ltrungg/GFT-TEST.git` and deployed the
+`main` branch with the Next.js framework preset. The production deployment was
+live at `https://fitlance-sigma.vercel.app`. The GitHub integration was later
+disconnected on 2026-08-14; this entry preserves the earlier evidence.
 
 Evidence:
 
@@ -115,9 +154,9 @@ Evidence:
 
 Implications:
 
-The repository now has both a manually verified production deployment and a
-GitHub-connected Vercel project for future `main` updates. The deployed runtime
-uses the existing Prisma database and server-side Gemini configuration.
+The historical deployment used the existing Prisma database and server-side
+Gemini configuration. Current integration status is recorded in the finding
+above.
 
 Open questions:
 

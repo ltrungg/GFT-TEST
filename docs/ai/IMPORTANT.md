@@ -30,10 +30,13 @@ any process or tab.
 10. The values in `info.txt` are treated as exposed. Never print, commit, or
     copy them into documentation. Rotate the database and Gemini credentials
     before production use.
-11. Vercel project `fitlance` is connected to the GitHub repository
-    `https://github.com/ltrungg/GFT-TEST.git` and has a live production demo at
-    `https://fitlance-sigma.vercel.app`. Until the exposed credentials are
-    rotated, this deployment is restricted to synthetic test data.
+11. Vercel project `fitlance` remains in the `le-trungs-projects-df4775cd`
+    scope and has a live production demo at
+    `https://fitlance-sigma.vercel.app`, but its GitHub integration was
+    disconnected on 2026-08-14. Automatic GitHub deployments are disabled;
+    do not reconnect GitHub or delete the project/deployments without an
+    explicit user request. Until the exposed credentials are rotated, this
+    deployment is restricted to synthetic test data.
 12. Synthetic seed account values live only in the external
     `C:\Users\ADMIN\Desktop\cv\GFT\Account.txt` file. Never stage, commit,
     render, log, or copy that file's values into the repository. The seed
