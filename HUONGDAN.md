@@ -25,19 +25,18 @@ Open `http://localhost:3000` after the development server starts.
 this FitLance setup. Inspect the Prisma diff before applying it to any other
 database, and use reviewed migrations for production.
 
-## Deployed demo
+## Deployment status
 
-The current Vercel production deployment is available at:
+The previous Vercel production deployment at
+<https://fitlance-sigma.vercel.app> was taken offline on 2026-08-14 by removing
+its deployment. The `fitlance` project remains configured with the Next.js
+framework preset, but its GitHub integration for
+`https://github.com/ltrungg/GFT-TEST.git` is disconnected. Pushes to `main` no
+longer trigger automatic deployments.
 
-<https://fitlance-sigma.vercel.app>
-
-Project `fitlance` remains configured with the Next.js framework preset, but
-the GitHub integration for `https://github.com/ltrungg/GFT-TEST.git` was
-disconnected on 2026-08-14. Pushes to `main` no longer trigger automatic
-deployments. The existing deployment and project were not deleted, and manual
-Vercel deployments remain possible for an authorized operator. Treat this
-deployment as a synthetic GFT demo until the exposed database and Gemini
-credentials are rotated.
+Older generated deployment URLs may still exist in Vercel. They were not
+removed by this targeted shutdown; any authorized manual deployment must use
+synthetic data until the exposed database and Gemini credentials are rotated.
 
 ## Environment
 

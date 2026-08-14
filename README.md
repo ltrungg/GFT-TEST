@@ -40,13 +40,16 @@ skills, and explanations.
 See `docs/ARCHITECTURE.md` for component boundaries and `HUONGDAN.md` for the
 local run guide. See `design.md` for the route map and visual reference notes.
 
-## Deployed demo
+## Deployment status
 
-The current production demo is available at
-<https://fitlance-sigma.vercel.app>. The Vercel project `fitlance` remains in
-the `le-trungs-projects-df4775cd` scope, but its GitHub integration is
-currently disconnected, so pushes to `main` no longer trigger automatic
-deployments. The existing production deployment was not deleted.
+The previous production deployment at
+<https://fitlance-sigma.vercel.app> has been taken offline. Its Vercel
+deployment was removed, and the GitHub integration for project `fitlance` is
+disconnected, so pushes to `main` no longer trigger automatic deployments.
+The Vercel project itself remains in the `le-trungs-projects-df4775cd` scope.
+
+Older generated deployment URLs may still exist in Vercel. They were not
+removed by this targeted shutdown and remain restricted to synthetic data.
 
 This deployment is for the GFT test window and synthetic data only. The
 database and Gemini credentials used for the deployment originated from local

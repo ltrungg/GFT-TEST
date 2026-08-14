@@ -24,10 +24,11 @@ current or pending work here; move completed work to `AI_SESSION.md`.
 - Vercel project `fitlance` still exists, but its GitHub integration was
   disconnected on 2026-08-14 with
   `npx --yes vercel git disconnect --scope le-trungs-projects-df4775cd --yes`.
-  Automatic GitHub deployments are disabled; the existing production alias at
-  `https://fitlance-sigma.vercel.app` remains live and was not deleted.
-- The Vercel deployment is a synthetic GFT demo only until the database and
-  Gemini credentials are rotated; do not add real CVs or user data.
+  Automatic GitHub deployments are disabled.
+- The deployment serving `https://fitlance-sigma.vercel.app`,
+  `dpl_9MqkVoHU2d5kxMN7xjMqvWjUt6iU`, was removed on 2026-08-14. The URL now
+  returns HTTP 404. Older generated deployment URLs remain outside this
+  targeted shutdown and must stay synthetic-only until credentials rotate.
 - The test window ends at `2026-08-15T23:59:00+07:00`.
 
 ## Verified MVP Scope
@@ -76,8 +77,8 @@ current or pending work here; move completed work to `AI_SESSION.md`.
 
 ## Next-Session Handoff
 
-1. Do not reconnect GitHub or delete the Vercel project/deployments unless the
-   user explicitly requests that stronger action.
+1. Do not reconnect GitHub, delete the Vercel project, or remove the remaining
+   generated deployments unless the user explicitly requests that scope.
 2. Rotate database and Gemini credentials, then replace the values in Vercel
    Production and the local ignored `.env` without recording them in the
    repository.

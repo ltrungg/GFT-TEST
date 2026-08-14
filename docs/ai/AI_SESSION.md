@@ -4,6 +4,51 @@ This file records completed work and durable session context in reverse
 chronological order. It is not a substitute for Git history; focus on intent,
 decisions, verification, failures, and handoff value.
 
+## 2026-08-14T21:18:14+07:00 - Remove the FitLance Production Deployment
+
+### Goal
+
+Take the old production deployment serving `https://fitlance-sigma.vercel.app`
+offline while preserving the Vercel project and its unrelated resources.
+
+### Work Completed
+
+- Inspected the named URL and resolved it to deployment
+  `dpl_9MqkVoHU2d5kxMN7xjMqvWjUt6iU`.
+- Removed only that deployment with
+  `npx --yes vercel remove dpl_9MqkVoHU2d5kxMN7xjMqvWjUt6iU --scope
+  le-trungs-projects-df4775cd --yes`.
+- Did not delete the Vercel project, database, environment variables, GitHub
+  repository, or the other generated deployment records.
+- Updated the README, run guide, and project-memory deployment records to
+  distinguish the removed stable deployment from the remaining project.
+
+### Verification
+
+- Vercel reported `Success! Removed 1 deployment` for the exact target.
+- `GET https://fitlance-sigma.vercel.app/api/health` returned HTTP 404 after
+  removal.
+- `vercel inspect fitlance-sigma.vercel.app` could no longer find the removed
+  deployment.
+- `vercel project inspect fitlance` still found project ID
+  `prj_GwIIv6FQZXCbdxBceUJOEz3Md65O`.
+- `vercel ls fitlance` showed four remaining historical Production records:
+  three `Ready` and one prior `Error`.
+- The local Git worktree was clean before these documentation-only edits; no
+  source code, account file, or secret was changed.
+
+### Risks and Remaining Work
+
+- Other generated deployment URLs remain in Vercel because the user named only
+  the stable production deployment; remove them only with explicit scope.
+- The Vercel project still permits authorized manual deployments, although the
+  GitHub integration is disconnected.
+
+### Exact Next Action
+
+Do not reconnect GitHub or remove the remaining deployments/project unless the
+user explicitly requests that broader shutdown.
+
 ## 2026-08-14T21:07:28+07:00 - Disable Automatic Vercel Deployments
 
 ### Goal

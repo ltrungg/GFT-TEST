@@ -85,6 +85,44 @@ Open questions:
 - Credential rotation and removal of old values from Git history require an
   explicit operational decision and are not performed by this patch.
 
+### Finding: Stable Vercel Production Deployment Was Removed
+
+Status: Verified
+
+Date: 2026-08-14
+
+Scope: Vercel production deployment and public URL lifecycle
+
+Finding:
+
+The deployment serving `https://fitlance-sigma.vercel.app` was removed without
+deleting the Vercel project, database, or environment configuration. The
+production URL is now offline, while older generated deployment records remain
+outside this targeted shutdown.
+
+Evidence:
+
+- `npx --yes vercel inspect fitlance-sigma.vercel.app --scope
+  le-trungs-projects-df4775cd` resolved the target to deployment
+  `dpl_9MqkVoHU2d5kxMN7xjMqvWjUt6iU` and listed the stable alias.
+- `npx --yes vercel remove dpl_9MqkVoHU2d5kxMN7xjMqvWjUt6iU --scope
+  le-trungs-projects-df4775cd --yes` returned `Success! Removed 1 deployment`.
+- `GET https://fitlance-sigma.vercel.app/api/health` returned HTTP 404 after
+  removal.
+- `npx --yes vercel project inspect fitlance --scope
+  le-trungs-projects-df4775cd` still found project ID
+  `prj_GwIIv6FQZXCbdxBceUJOEz3Md65O`.
+
+Implications:
+
+The named production URL no longer serves the FitLance runtime. Deleting the
+project or removing older generated deployments are separate operations.
+
+Open questions:
+
+- Whether the user also wants the remaining generated deployment URLs removed
+  is Unknown; they were not included in this targeted action.
+
 ### Finding: GitHub-Triggered Vercel Deployments Are Disabled
 
 Status: Verified
@@ -97,7 +135,8 @@ Finding:
 
 The `fitlance` Vercel project remains available, but its GitHub integration is
 disconnected. New pushes to `main` therefore do not trigger automatic Vercel
-deployments. The existing production project and deployment were not deleted.
+deployments. The deployment serving the stable production URL was subsequently
+removed in the finding above.
 
 Evidence:
 
@@ -106,22 +145,22 @@ Evidence:
 - `npx --yes vercel project inspect fitlance --scope
   le-trungs-projects-df4775cd` still found project ID
   `prj_GwIIv6FQZXCbdxBceUJOEz3Md65O`.
-- `npx --yes vercel ls fitlance --scope le-trungs-projects-df4775cd` listed
-  the existing deployments, including four `Ready` Production deployments;
-  no deletion command was run.
-- `GET https://fitlance-sigma.vercel.app/api/health` returned HTTP 200 with
-  `FitLance`, `ok`, and `mvp-runtime` after the disconnect.
+- Before the targeted shutdown, `npx --yes vercel ls fitlance --scope
+  le-trungs-projects-df4775cd` listed the stable deployment and four other
+  Production records.
+- Before removal, `GET https://fitlance-sigma.vercel.app/api/health` returned
+  HTTP 200 with `FitLance`, `ok`, and `mvp-runtime` after the disconnect.
 
 Implications:
 
-The GitHub-to-Vercel automatic deployment trigger is off, while the current
-production URL remains reachable. Reconnecting GitHub, deleting deployments,
-or deleting the project are separate operations and require explicit scope.
+The GitHub-to-Vercel automatic deployment trigger is off, and the stable URL is
+offline. Reconnecting GitHub, deleting remaining deployments, or deleting the
+project are separate operations and require explicit scope.
 
 Open questions:
 
-- Whether the user also wants the existing production URL taken offline is
-  Unknown; no deployment or project deletion was performed.
+- Whether the user also wants the remaining generated deployment URLs removed
+  is Unknown; they were not included in this finding.
 
 ### Finding: FitLance Was Linked to Vercel and Deployed to Production
 

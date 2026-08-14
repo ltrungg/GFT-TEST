@@ -99,11 +99,12 @@ addition to page/API guards.
 
 Status: Verified
 
-The application is deployed as a Vercel Next.js project named `fitlance` in the
-`le-trungs-projects-df4775cd` scope. The GitHub integration for
+The application remains configured as a Vercel Next.js project named `fitlance`
+in the `le-trungs-projects-df4775cd` scope. The GitHub integration for
 `https://github.com/ltrungg/GFT-TEST.git` was disconnected on 2026-08-14, so
-pushes to `main` no longer trigger automatic deployments. The existing stable
-production URL is `https://fitlance-sigma.vercel.app`; the project and existing
+pushes to `main` no longer trigger automatic deployments. The deployment that
+served the stable URL `https://fitlance-sigma.vercel.app` was removed on the
+same date; the URL now returns HTTP 404. The project and older generated
 deployments remain available for authorized manual operations.
 
 Vercel Production has server-side values for `DATABASE_URL`, `DIRECT_URL`, and

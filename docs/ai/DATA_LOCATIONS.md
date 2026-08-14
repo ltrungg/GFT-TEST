@@ -47,8 +47,9 @@ entry before relying on it when files may have moved or been regenerated.
   GitHub integration was disconnected on 2026-08-14, so `main` no longer
   triggers automatic deployments.
 - Vercel production deployment: `https://fitlance-sigma.vercel.app`.
-  Status: Verified and still live after the disconnect; `GET /api/health`
-  returned HTTP 200 on 2026-08-14. Existing deployments were not deleted.
+  Status: Removed on 2026-08-14; deployment
+  `dpl_9MqkVoHU2d5kxMN7xjMqvWjUt6iU` was deleted and the URL returned HTTP 404
+  afterward. Other generated deployment URLs were not removed.
 - Supabase-hosted PostgreSQL configured through local `.env`.
   Status: Verified by `npx prisma db push` and a Prisma count query; secret
   values are intentionally not recorded here.
